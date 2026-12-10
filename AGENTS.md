@@ -10,8 +10,8 @@
 - Notion의 문제정의 본문은 비어 있으며 아키텍처 이미지와 외부 객체 2개는 이번 확인에서 읽지 못했다. 프로젝트 방향과 실험 상태는 인수인계로 보완한다.
 - 이 맥에어에서 확인한 코드는 `replay_ui/`의 GAES 분리수거 공장 재생 UI다. 인수인계에 나오는 맥미니의 하네스·데모 소스가 모두 로컬에 있다고 가정하지 않는다.
 - 기능 범위, 사용 모델, 백엔드, 배포 주소, Git 원격 저장소는 실제 코드·설정·사용자 결정으로 확인한다. 원문 예시를 구현 완료 사실로 쓰지 않는다.
-- 사용자가 확인한 공개 저장소는 `https://github.com/Sehyeogkim/QWEN_Hackathon.git`, 기존 기본 브랜치는 `doheon`이다. 이 로컬 폴더는 Git 체크아웃이 아니므로 원격 파일과 로컬 파일을 동일시하지 않는다.
-- 팀 공유용 Vercel 사이트는 `web/`이며 프로젝트 이름은 `qwen-hackathon-wemine`이다. 실제 실험 UI와 분리된 임시 정적 화면부터 배포한다. 운영 브랜치와 Root Directory를 확인하고 수정한다.
+- 사용자가 확인한 공개 저장소는 `https://github.com/Sehyeogkim/QWEN_Hackathon.git`, 사용자 요청으로 기본 브랜치를 `main`으로 변경했다. 기존 `doheon`은 유지한다. 이 로컬 폴더는 Git 체크아웃이 아니므로 원격 파일과 로컬 파일을 동일시하지 않는다.
+- 팀 공유용 Vercel 사이트는 `web/`이며 프로젝트 이름은 `qwen-hackathon-wemine`이다. 실제 실험 UI와 분리된 임시 정적 화면부터 배포한다. 운영 기준은 `main`, Root Directory는 `web`이다. 공유 주소는 `https://qwen-hackathon-wemine.vercel.app`이며 첫 직접 배포는 완료됐다. GitHub 앱 저장소 허용과 Git 자동 배포 연결은 아직 완료 전이다.
 
 ## 해커톤 요구사항
 
