@@ -1,0 +1,2962 @@
+[
+ {
+  "event_id": "AWRRM_s3_t00_i42_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "butter_1",
+  "vec": [
+   0.0238,
+   -0.0438,
+   -0.2317,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 24cm away from the butter box; nothing was grasped; butter box 2cm ahead, 4cm right, 23cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "AWRRM_s3_t00_i42_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "butter_1",
+  "vec": [
+   0.0238,
+   -0.0438,
+   -0.2317,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 버터 상자에서 24cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 버터 상자는 그리퍼 기준 앞으로 2cm 오른쪽으로 4cm 아래로 23cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s07_t06_i23_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0188,
+   -0.001,
+   0.0034,
+   0.0461
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed to 4.6cm at the chocolate pudding but it did not lift; chocolate pudding 2cm ahead of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s07_t06_i23_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0188,
+   -0.001,
+   0.0034,
+   0.0461
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 초콜릿 푸딩 옆에서 4.6cm까지 닫힘, 물체가 들리지 않음; 초콜릿 푸딩은 그리퍼 기준 앞으로 2cm; 손가락이 닿았음; 단계 파지"
+ },
+ {
+  "event_id": "C1s19_t06_i48_e01",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1748,
+   0.0531,
+   -0.164,
+   0.0014
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 25cm away from the chocolate pudding; nothing was grasped; chocolate pudding 17cm behind, 5cm left, 16cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s19_t06_i48_e01",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1748,
+   0.0531,
+   -0.164,
+   0.0014
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 초콜릿 푸딩에서 25cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 초콜릿 푸딩은 그리퍼 기준 뒤로 17cm 왼쪽으로 5cm 아래로 16cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s16_t06_i05_e00",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1546,
+   -0.0017,
+   0.0032,
+   0.001
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed fully on nothing at the chocolate pudding but it did not lift; chocolate pudding 15cm behind of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s16_t06_i05_e00",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1546,
+   -0.0017,
+   0.0032,
+   0.001
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 초콜릿 푸딩 옆에서 끝까지 닫혀 빈손, 물체가 들리지 않음; 초콜릿 푸딩은 그리퍼 기준 뒤로 15cm; 손가락이 닿았음; 단계 파지"
+ },
+ {
+  "event_id": "C1s03_t00_i17_e10",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0466,
+   -0.0858,
+   -0.1886,
+   0.0018
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 5cm behind, 9cm right, 19cm below of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s03_t00_i17_e10",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0466,
+   -0.0858,
+   -0.1886,
+   0.0018
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 알파벳 수프 캔 옆에서 끝까지 닫혀 빈손, 물체가 들리지 않음; 알파벳 수프 캔은 그리퍼 기준 뒤로 5cm 오른쪽으로 9cm 아래로 19cm; 손가락이 닿았음; 단계 파지"
+ },
+ {
+  "event_id": "C1s06_t00_i33_e03",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0056,
+   -0.0756,
+   -0.0683,
+   0.0084
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed to 0.8cm at the alphabet soup can but it did not lift; alphabet soup can 8cm right, 7cm below of gripper; no finger contact; phase grasp"
+ },
+ {
+  "event_id": "C1s06_t00_i33_e03",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0056,
+   -0.0756,
+   -0.0683,
+   0.0084
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 알파벳 수프 캔 옆에서 0.8cm까지 닫힘, 물체가 들리지 않음; 알파벳 수프 캔은 그리퍼 기준 오른쪽으로 8cm 아래로 7cm; 손가락 접촉 없음; 단계 파지"
+ },
+ {
+  "event_id": "C1s17_t00_i14_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "tomato_sauce_1",
+  "vec": [
+   -0.1007,
+   -0.0503,
+   -0.1713,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 20cm away from the tomato sauce can; nothing was grasped; tomato sauce can 10cm behind, 5cm right, 17cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s17_t00_i14_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "tomato_sauce_1",
+  "vec": [
+   -0.1007,
+   -0.0503,
+   -0.1713,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 토마토소스 캔에서 20cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 토마토소스 캔은 그리퍼 기준 뒤로 10cm 오른쪽으로 5cm 아래로 17cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s05_t04_i08_e04",
+  "failure_type": "grasp_miss",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   -0.2072,
+   0.0692,
+   -0.1568,
+   0.0013
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 27cm away from the white mug; nothing was grasped; white mug 21cm behind, 7cm left, 16cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s05_t04_i08_e04",
+  "failure_type": "grasp_miss",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   -0.2072,
+   0.0692,
+   -0.1568,
+   0.0013
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 흰 머그에서 27cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 흰 머그는 그리퍼 기준 뒤로 21cm 왼쪽으로 7cm 아래로 16cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s09_t04_i19_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.1137,
+   -0.1385,
+   -0.4246,
+   0.004
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 46cm away from the yellow and white mug; nothing was grasped; yellow and white mug 11cm behind, 14cm right, 42cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s09_t04_i19_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.1137,
+   -0.1385,
+   -0.4246,
+   0.004
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 노랑·흰 머그에서 46cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 노랑·흰 머그는 그리퍼 기준 뒤로 11cm 오른쪽으로 14cm 아래로 42cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s11_t00_i33_e07",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0429,
+   -0.025,
+   -0.2146,
+   0.0015
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 4cm behind, 2cm right, 21cm below of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s11_t00_i33_e07",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0429,
+   -0.025,
+   -0.2146,
+   0.0015
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 알파벳 수프 캔 옆에서 끝까지 닫혀 빈손, 물체가 들리지 않음; 알파벳 수프 캔은 그리퍼 기준 뒤로 4cm 오른쪽으로 2cm 아래로 21cm; 손가락이 닿았음; 단계 파지"
+ },
+ {
+  "event_id": "C1s09_t00_i25_e09",
+  "failure_type": "grasp_miss",
+  "target_object": "milk_1",
+  "vec": [
+   0.007,
+   -0.1121,
+   -0.1877,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 11cm right, 19cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s09_t00_i25_e09",
+  "failure_type": "grasp_miss",
+  "target_object": "milk_1",
+  "vec": [
+   0.007,
+   -0.1121,
+   -0.1877,
+   0.0017
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 우유팩에서 22cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 우유팩은 그리퍼 기준 오른쪽으로 11cm 아래로 19cm; 단계 파지"
+ },
+ {
+  "event_id": "C1_t04_i06_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1176,
+   -0.7222,
+   -0.038,
+   0.0021
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper closed in mid-air 73cm away from the yellow and white mug; nothing was grasped; yellow and white mug 12cm ahead, 72cm right, 4cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1_t04_i06_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1176,
+   -0.7222,
+   -0.038,
+   0.0021
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 노랑·흰 머그에서 73cm 떨어진 허공에서 닫힘, 아무것도 잡지 못함; 노랑·흰 머그는 그리퍼 기준 앞으로 12cm 오른쪽으로 72cm 아래로 4cm; 단계 파지"
+ },
+ {
+  "event_id": "BC_s3_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0356,
+   0.1504,
+   0.0104,
+   0.0251
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "book slipped out of the closed gripper while carrying and fell 8cm; book 4cm ahead, 15cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "BC_s3_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0356,
+   0.1504,
+   0.0104,
+   0.0251
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 책이 미끄러져 8cm 떨어짐; 떨어질 때 책은 그리퍼 기준 앞으로 4cm 왼쪽으로 15cm 위로 1cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s12_t01_i19_e08",
+  "failure_type": "drop",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0092,
+   -0.003,
+   -0.0092,
+   0.0422
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper opened too early and the cream cheese box fell 11cm without reaching the goal; cream cheese box right at of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s12_t01_i19_e08",
+  "failure_type": "drop",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0092,
+   -0.003,
+   -0.0092,
+   0.0422
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 너무 일찍 열려 크림치즈 상자가 목표에 닿지 못하고 11cm 떨어짐; 떨어질 때 크림치즈 상자는 그리퍼 기준 바로 그 자리; 단계 투입"
+ },
+ {
+  "event_id": "C1s09_t08_i33_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   -0.0016,
+   0.0234,
+   -0.0493,
+   0.0735
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper opened too early and the moka pot fell 15cm without reaching the goal; moka pot 2cm left, 5cm below of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s09_t08_i33_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   -0.0016,
+   0.0234,
+   -0.0493,
+   0.0735
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 너무 일찍 열려 모카포트가 목표에 닿지 못하고 15cm 떨어짐; 떨어질 때 모카포트는 그리퍼 기준 왼쪽으로 2cm 아래로 5cm; 단계 투입"
+ },
+ {
+  "event_id": "C1s13_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0376,
+   0.1443,
+   0.0109,
+   0.0319
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "book slipped out of the closed gripper while carrying and fell 10cm; book 4cm ahead, 14cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s13_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0376,
+   0.1443,
+   0.0109,
+   0.0319
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 책이 미끄러져 10cm 떨어짐; 떨어질 때 책은 그리퍼 기준 앞으로 4cm 왼쪽으로 14cm 위로 1cm; 단계 운반"
+ },
+ {
+  "event_id": "C1b_t05_i24_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0247,
+   0.1479,
+   0.0115,
+   0.0298
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "book slipped out of the closed gripper while carrying and fell 10cm; book 2cm ahead, 15cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1b_t05_i24_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0247,
+   0.1479,
+   0.0115,
+   0.0298
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 책이 미끄러져 10cm 떨어짐; 떨어질 때 책은 그리퍼 기준 앞으로 2cm 왼쪽으로 15cm 위로 1cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s13_t05_i38_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0226,
+   0.0699,
+   -0.1232,
+   0.0321
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "book slipped out of the closed gripper while carrying and fell 5cm; book 2cm ahead, 7cm left, 12cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s13_t05_i38_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0226,
+   0.0699,
+   -0.1232,
+   0.0321
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 책이 미끄러져 5cm 떨어짐; 떨어질 때 책은 그리퍼 기준 앞으로 2cm 왼쪽으로 7cm 아래로 12cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s15_t08_i46_e01",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0165,
+   -0.0191,
+   -0.0736,
+   0.0437
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper opened too early and the moka pot fell 14cm without reaching the goal; moka pot 2cm ahead, 2cm right, 7cm below of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s15_t08_i46_e01",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0165,
+   -0.0191,
+   -0.0736,
+   0.0437
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 너무 일찍 열려 모카포트가 목표에 닿지 못하고 14cm 떨어짐; 떨어질 때 모카포트는 그리퍼 기준 앞으로 2cm 오른쪽으로 2cm 아래로 7cm; 단계 투입"
+ },
+ {
+  "event_id": "C1s07_t00_i17_e09",
+  "failure_type": "drop",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0311,
+   0.0008,
+   -0.0841,
+   0.0274
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "alphabet soup can slipped out of the closed gripper while carrying and fell 6cm; alphabet soup can 3cm behind, 8cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s07_t00_i17_e09",
+  "failure_type": "drop",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0311,
+   0.0008,
+   -0.0841,
+   0.0274
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 알파벳 수프 캔이 미끄러져 6cm 떨어짐; 떨어질 때 알파벳 수프 캔은 그리퍼 기준 뒤로 3cm 아래로 8cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s18_t01_i00_e02",
+  "failure_type": "drop",
+  "target_object": "basket_1",
+  "vec": [
+   -0.0205,
+   0.0779,
+   -0.1349,
+   0.0144
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "gripper opened too early and the basket fell 5cm without reaching the goal; basket 2cm behind, 8cm left, 13cm below of gripper when it fell (picked up the wrong object: basket is not a task object); phase place"
+ },
+ {
+  "event_id": "C1s18_t01_i00_e02",
+  "failure_type": "drop",
+  "target_object": "basket_1",
+  "vec": [
+   -0.0205,
+   0.0779,
+   -0.1349,
+   0.0144
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "그리퍼가 너무 일찍 열려 바구니가 목표에 닿지 못하고 5cm 떨어짐; 떨어질 때 바구니는 그리퍼 기준 뒤로 2cm 왼쪽으로 8cm 아래로 13cm (잘못된 물체를 집음: 바구니는 작업 대상 아님); 단계 투입"
+ },
+ {
+  "event_id": "C1s03_t08_i02_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_2",
+  "vec": [
+   -0.0022,
+   0.0402,
+   -0.1067,
+   0.0284
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "moka pot slipped out of the closed gripper while carrying and fell 5cm; moka pot 4cm left, 11cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s03_t08_i02_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_2",
+  "vec": [
+   -0.0022,
+   0.0402,
+   -0.1067,
+   0.0284
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 모카포트가 미끄러져 5cm 떨어짐; 떨어질 때 모카포트는 그리퍼 기준 왼쪽으로 4cm 아래로 11cm; 단계 운반"
+ },
+ {
+  "event_id": "AWRT3K_s1_t06_i49_e00",
+  "failure_type": "drop",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0205,
+   -0.0253,
+   -0.1157,
+   0.0075
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "white mug slipped out of the closed gripper while carrying and fell 6cm; white mug 2cm ahead, 3cm right, 12cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "AWRT3K_s1_t06_i49_e00",
+  "failure_type": "drop",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0205,
+   -0.0253,
+   -0.1157,
+   0.0075
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 흰 머그가 미끄러져 6cm 떨어짐; 떨어질 때 흰 머그는 그리퍼 기준 앞으로 2cm 오른쪽으로 3cm 아래로 12cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s04_t05_i05_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   -0.0878,
+   0.065,
+   0.1089,
+   0.0085
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "book slipped out of the closed gripper while carrying and fell 3cm; book 9cm behind, 6cm left, 11cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s04_t05_i05_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   -0.0878,
+   0.065,
+   0.1089,
+   0.0085
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "운반 중 닫힌 그리퍼에서 책이 미끄러져 3cm 떨어짐; 떨어질 때 책은 그리퍼 기준 뒤로 9cm 왼쪽으로 6cm 위로 11cm; 단계 운반"
+ },
+ {
+  "event_id": "C1s12_t08_i46_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_2",
+  "vec": [
+   0.1896,
+   0.1549,
+   0.0192,
+   0.0773
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 3.0s with gripper open, away from any object; nearest moka pot is 19cm ahead, 15cm left, 2cm above of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s12_t08_i46_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_2",
+  "vec": [
+   0.1896,
+   0.1549,
+   0.0192,
+   0.0773
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 3.0초 동안 멈춤; 가장 가까운 모카포트는 그리퍼 기준 앞으로 19cm 왼쪽으로 15cm 위로 2cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s13_t04_i01_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0492,
+   -0.1126,
+   -0.4191,
+   0.0798
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 2.1s with gripper open, away from any object; nearest yellow and white mug is 5cm behind, 11cm right, 42cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t04_i01_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0492,
+   -0.1126,
+   -0.4191,
+   0.0798
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 2.1초 동안 멈춤; 가장 가까운 노랑·흰 머그는 그리퍼 기준 뒤로 5cm 오른쪽으로 11cm 아래로 42cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s13_t09_i37_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1132,
+   -0.1886,
+   -0.0195,
+   0.08
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 5.8s with gripper open, away from any object; nearest yellow and white mug is 11cm ahead, 19cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t09_i37_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1132,
+   -0.1886,
+   -0.0195,
+   0.08
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 5.8초 동안 멈춤; 가장 가까운 노랑·흰 머그는 그리퍼 기준 앞으로 11cm 오른쪽으로 19cm 아래로 2cm; 단계 접근"
+ },
+ {
+  "event_id": "C1b_t02_i06_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.2415,
+   -0.2359,
+   0.0352,
+   0.0797
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 2.7s with gripper open, away from any object; nearest moka pot is 24cm ahead, 24cm right, 4cm above of gripper; phase approach; recovered later"
+ },
+ {
+  "event_id": "C1b_t02_i06_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.2415,
+   -0.2359,
+   0.0352,
+   0.0797
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 2.7초 동안 멈춤; 가장 가까운 모카포트는 그리퍼 기준 앞으로 24cm 오른쪽으로 24cm 위로 4cm; 단계 접근; 이후 회복함"
+ },
+ {
+  "event_id": "C1s13_t06_i12_e05",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1544,
+   -0.0618,
+   0.0032,
+   0.0772
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 2.7s with gripper open, away from any object; nearest chocolate pudding is 15cm behind, 6cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t06_i12_e05",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1544,
+   -0.0618,
+   0.0032,
+   0.0772
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 2.7초 동안 멈춤; 가장 가까운 초콜릿 푸딩은 그리퍼 기준 뒤로 15cm 오른쪽으로 6cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s11_t04_i06_e02",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0087,
+   -0.0885,
+   -0.2986,
+   0.0798
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 2.2s with gripper open, away from any object; nearest yellow and white mug is 9cm right, 30cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s11_t04_i06_e02",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0087,
+   -0.0885,
+   -0.2986,
+   0.0798
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 2.2초 동안 멈춤; 가장 가까운 노랑·흰 머그는 그리퍼 기준 오른쪽으로 9cm 아래로 30cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s14_t06_i42_e08",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0689,
+   -0.1077,
+   0.0004,
+   0.0074
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 3.8s with gripper closed, away from any object; nearest white mug is 7cm ahead, 11cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s14_t06_i42_e08",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0689,
+   -0.1077,
+   0.0004,
+   0.0074
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 닫힌 그리퍼로 물체와 떨어진 곳에서 3.8초 동안 멈춤; 가장 가까운 흰 머그는 그리퍼 기준 앞으로 7cm 오른쪽으로 11cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s06_t06_i23_e01",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0222,
+   -0.0079,
+   0.0041,
+   0.0458
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 11.4s with gripper closed near the chocolate pudding; chocolate pudding 2cm ahead of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s06_t06_i23_e01",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0222,
+   -0.0079,
+   0.0041,
+   0.0458
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 닫힌 그리퍼로 초콜릿 푸딩 근처에서 11.4초 동안 멈춤; 초콜릿 푸딩은 그리퍼 기준 앞으로 2cm; 단계 파지"
+ },
+ {
+  "event_id": "C1s11_t03_i29_e00",
+  "failure_type": "stall",
+  "target_object": "akita_black_bowl_1",
+  "vec": [
+   -0.0339,
+   0.0863,
+   0.0021,
+   0.0795
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 8.9s with gripper open near the black bowl; black bowl 3cm behind, 9cm left of gripper; phase approach; recovered later"
+ },
+ {
+  "event_id": "C1s11_t03_i29_e00",
+  "failure_type": "stall",
+  "target_object": "akita_black_bowl_1",
+  "vec": [
+   -0.0339,
+   0.0863,
+   0.0021,
+   0.0795
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 검은 그릇 근처에서 8.9초 동안 멈춤; 검은 그릇은 그리퍼 기준 뒤로 3cm 왼쪽으로 9cm; 단계 접근; 이후 회복함"
+ },
+ {
+  "event_id": "C1s03_t06_i42_e02",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0407,
+   -0.1138,
+   -0.0016,
+   0.0768
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 2.1s with gripper open, away from any object; nearest white mug is 4cm ahead, 11cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s03_t06_i42_e02",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0407,
+   -0.1138,
+   -0.0016,
+   0.0768
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 2.1초 동안 멈춤; 가장 가까운 흰 머그는 그리퍼 기준 앞으로 4cm 오른쪽으로 11cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s08_t09_i37_e00",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1411,
+   -0.2385,
+   -0.0246,
+   0.0791
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 7.7s with gripper open, away from any object; nearest yellow and white mug is 14cm ahead, 24cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s08_t09_i37_e00",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1411,
+   -0.2385,
+   -0.0246,
+   0.0791
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 7.7초 동안 멈춤; 가장 가까운 노랑·흰 머그는 그리퍼 기준 앞으로 14cm 오른쪽으로 24cm 아래로 2cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s18_t09_i32_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1612,
+   -0.1702,
+   -0.017,
+   0.0789
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "robot stopped moving for 9.5s with gripper open, away from any object; nearest yellow and white mug is 16cm ahead, 17cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t09_i32_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1612,
+   -0.1702,
+   -0.017,
+   0.0789
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "로봇이 열린 그리퍼로 물체와 떨어진 곳에서 9.5초 동안 멈춤; 가장 가까운 노랑·흰 머그는 그리퍼 기준 앞으로 16cm 오른쪽으로 17cm 아래로 2cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s13_t01_i17_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.0228,
+   -0.3437,
+   -0.1982,
+   0.0779
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 2cm behind, 34cm right, 20cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t01_i17_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.0228,
+   -0.3437,
+   -0.1982,
+   0.0779
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 1개 달성; 남은 크림치즈 상자는 그리퍼 기준 뒤로 2cm 오른쪽으로 34cm 아래로 20cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s19_t07_i30_e05",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0048,
+   -0.0807,
+   -0.0672,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 8cm right, 7cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s19_t07_i30_e05",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0048,
+   -0.0807,
+   -0.0672,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 1개 달성; 남은 크림치즈 상자는 그리퍼 기준 오른쪽으로 8cm 아래로 7cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s13_t00_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.1106,
+   -0.0034,
+   -0.1373,
+   0.078
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/2 goals done; unfinished alphabet soup can is 11cm behind, 14cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t00_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.1106,
+   -0.0034,
+   -0.1373,
+   0.078
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 0개 달성; 남은 알파벳 수프 캔은 그리퍼 기준 뒤로 11cm 아래로 14cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s08_t07_i04_e06",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1099,
+   -0.1755,
+   -0.1403,
+   0.0774
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/2 goals done; unfinished cream cheese box is 11cm behind, 18cm right, 14cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s08_t07_i04_e06",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1099,
+   -0.1755,
+   -0.1403,
+   0.0774
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 0개 달성; 남은 크림치즈 상자는 그리퍼 기준 뒤로 11cm 오른쪽으로 18cm 아래로 14cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s18_t07_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1406,
+   0.0055,
+   -0.0977,
+   0.0797
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/2 goals done; unfinished cream cheese box is 14cm behind, 10cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t07_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1406,
+   0.0055,
+   -0.0977,
+   0.0797
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 0개 달성; 남은 크림치즈 상자는 그리퍼 기준 뒤로 14cm 아래로 10cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s17_t07_i13_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.2343,
+   -0.1239,
+   -0.2287,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 23cm behind, 12cm right, 23cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s17_t07_i13_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.2343,
+   -0.1239,
+   -0.2287,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 1개 달성; 남은 크림치즈 상자는 그리퍼 기준 뒤로 23cm 오른쪽으로 12cm 아래로 23cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s05_t01_i37_e05",
+  "failure_type": "timeout",
+  "target_object": "butter_1",
+  "vec": [
+   0.013,
+   -0.0086,
+   -0.0405,
+   0.0782
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 1/2 goals done; unfinished butter box is 1cm ahead, 4cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s05_t01_i37_e05",
+  "failure_type": "timeout",
+  "target_object": "butter_1",
+  "vec": [
+   0.013,
+   -0.0086,
+   -0.0405,
+   0.0782
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 1개 달성; 남은 버터 상자는 그리퍼 기준 앞으로 1cm 아래로 4cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s19_t05_i36_e06",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2318,
+   0.2826,
+   -0.1527,
+   0.001
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/1 goals done; unfinished book is 23cm ahead, 28cm left, 15cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s19_t05_i36_e06",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2318,
+   0.2826,
+   -0.1527,
+   0.001
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 1개 중 0개 달성; 남은 책은 그리퍼 기준 앞으로 23cm 왼쪽으로 28cm 아래로 15cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s15_t05_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2645,
+   0.1192,
+   0.0405,
+   0.0769
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/1 goals done; unfinished book is 26cm ahead, 12cm left, 4cm above of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s15_t05_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2645,
+   0.1192,
+   0.0405,
+   0.0769
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 1개 중 0개 달성; 남은 책은 그리퍼 기준 앞으로 26cm 왼쪽으로 12cm 위로 4cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s18_t06_i03_e02",
+  "failure_type": "timeout",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0718,
+   -0.0775,
+   -0.004,
+   0.0462
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 1/2 goals done; unfinished white mug is 7cm ahead, 8cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t06_i03_e02",
+  "failure_type": "timeout",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0718,
+   -0.0775,
+   -0.004,
+   0.0462
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 1개 달성; 남은 흰 머그는 그리퍼 기준 앞으로 7cm 오른쪽으로 8cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s18_t09_i44_e01",
+  "failure_type": "timeout",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1172,
+   -0.1984,
+   -0.0479,
+   0.0019
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 0/2 goals done; unfinished yellow and white mug is 12cm ahead, 20cm right, 5cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t09_i44_e01",
+  "failure_type": "timeout",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1172,
+   -0.1984,
+   -0.0479,
+   0.0019
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 2개 중 0개 달성; 남은 노랑·흰 머그는 그리퍼 기준 앞으로 12cm 오른쪽으로 20cm 아래로 5cm; 단계 접근"
+ },
+ {
+  "event_id": "C1s16_t08_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0964,
+   0.1307,
+   -0.0337,
+   0.0782
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "episode timed out at 26s with 2/3 goals done; unfinished moka pot is 10cm ahead, 13cm left, 3cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s16_t08_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0964,
+   0.1307,
+   -0.0337,
+   0.0782
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "26초 제한 시간 초과, 목표 3개 중 2개 달성; 남은 모카포트는 그리퍼 기준 앞으로 10cm 왼쪽으로 13cm 아래로 3cm; 단계 접근"
+ },
+ {
+  "event_id": "C1_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.027,
+   -0.0361,
+   -0.1506,
+   0.0103
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the arm or another object and tilted 22 degrees without being grasped (moved 1cm above) (not a task object); phase transport"
+ },
+ {
+  "event_id": "C1_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.027,
+   -0.0361,
+   -0.1506,
+   0.0103
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 팔이나 다른 물체에 부딪혀 22도 기울어짐 (위로 1cm 이동) (작업 대상 아님); 단계 운반"
+ },
+ {
+  "event_id": "C1s06_t07_i04_e04",
+  "failure_type": "collision",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1159,
+   -0.0118,
+   -0.1013,
+   0.0794
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "cream cheese box was pushed 11cm behind by the arm or another object without being grasped; phase approach"
+ },
+ {
+  "event_id": "C1s06_t07_i04_e04",
+  "failure_type": "collision",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1159,
+   -0.0118,
+   -0.1013,
+   0.0794
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 크림치즈 상자가 팔이나 다른 물체에 밀려 뒤로 11cm 이동; 단계 접근"
+ },
+ {
+  "event_id": "C1s11_t06_i46_e02",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0568,
+   -0.0212,
+   0.0035,
+   0.0251
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "chocolate pudding was pushed 3cm ahead by the arm or another object without being grasped; phase grasp; recovered later"
+ },
+ {
+  "event_id": "C1s11_t06_i46_e02",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0568,
+   -0.0212,
+   0.0035,
+   0.0251
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 초콜릿 푸딩이 팔이나 다른 물체에 밀려 앞으로 3cm 이동; 단계 파지; 이후 회복함"
+ },
+ {
+  "event_id": "C1b_t04_i01_e01",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   0.0165,
+   0.0191,
+   -0.0669,
+   0.0062
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the arm or another object and tilted 22 degrees without being grasped (moved 2cm below) (not a task object); phase grasp; recovered later"
+ },
+ {
+  "event_id": "C1b_t04_i01_e01",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   0.0165,
+   0.0191,
+   -0.0669,
+   0.0062
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 팔이나 다른 물체에 부딪혀 22도 기울어짐 (아래로 2cm 이동) (작업 대상 아님); 단계 파지; 이후 회복함"
+ },
+ {
+  "event_id": "C1s14_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0399,
+   -0.0251,
+   -0.1473,
+   0.0103
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the arm or another object and tilted 24 degrees without being grasped (moved 2cm above) (not a task object); phase transport; recovered later"
+ },
+ {
+  "event_id": "C1s14_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0399,
+   -0.0251,
+   -0.1473,
+   0.0103
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 팔이나 다른 물체에 부딪혀 24도 기울어짐 (위로 2cm 이동) (작업 대상 아님); 단계 운반; 이후 회복함"
+ },
+ {
+  "event_id": "C1b_t09_i35_e02",
+  "failure_type": "collision",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1315,
+   -0.0393,
+   -0.137,
+   0.0802
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "yellow and white mug was bumped by the arm or another object and tilted 27 degrees without being grasped (moved 5cm ahead, 6cm left); phase approach"
+ },
+ {
+  "event_id": "C1b_t09_i35_e02",
+  "failure_type": "collision",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1315,
+   -0.0393,
+   -0.137,
+   0.0802
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 노랑·흰 머그가 팔이나 다른 물체에 부딪혀 27도 기울어짐 (앞으로 5cm 왼쪽으로 6cm 이동); 단계 접근"
+ },
+ {
+  "event_id": "C1s19_t04_i06_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0377,
+   -0.0454,
+   -0.1441,
+   0.0164
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the arm or another object and tilted 23 degrees without being grasped (moved 2cm above) (not a task object); phase transport"
+ },
+ {
+  "event_id": "C1s19_t04_i06_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0377,
+   -0.0454,
+   -0.1441,
+   0.0164
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 팔이나 다른 물체에 부딪혀 23도 기울어짐 (위로 2cm 이동) (작업 대상 아님); 단계 운반"
+ },
+ {
+  "event_id": "C1_t06_i48_e09",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.0458,
+   0.0025,
+   -0.0029,
+   0.0538
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "chocolate pudding was bumped by the fingers and tilted 28 degrees without being grasped (moved right at); phase grasp"
+ },
+ {
+  "event_id": "C1_t06_i48_e09",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.0458,
+   0.0025,
+   -0.0029,
+   0.0538
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 초콜릿 푸딩이 손가락에 부딪혀 28도 기울어짐 (바로 그 자리 이동); 단계 파지"
+ },
+ {
+  "event_id": "C1s11_t07_i20_e03",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.0225,
+   0.1,
+   -0.1743,
+   0.079
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "basket got hooked on the open fingers and was lifted 6cm without a proper grasp (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1s11_t07_i20_e03",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.0225,
+   0.1,
+   -0.1743,
+   0.079
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "바구니가 제대로 잡히지 않은 채 손가락에 걸려 6cm 들림 (작업 대상 아님); 단계 접근"
+ },
+ {
+  "event_id": "AWRT3K_s3_t06_i46_e08",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   -0.0162,
+   -0.0737,
+   -0.0332,
+   0.0775
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the fingers and tilted 24 degrees without being grasped (moved 1cm left) (not a task object); phase approach"
+ },
+ {
+  "event_id": "AWRT3K_s3_t06_i46_e08",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   -0.0162,
+   -0.0737,
+   -0.0332,
+   0.0775
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 손가락에 부딪혀 24도 기울어짐 (왼쪽으로 1cm 이동) (작업 대상 아님); 단계 접근"
+ },
+ {
+  "event_id": "C1b_t04_i32_e01",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.04,
+   -0.0838,
+   -0.0632,
+   0.0121
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "plate was bumped by the arm or another object and tilted 26 degrees without being grasped (moved 2cm below) (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1b_t04_i32_e01",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.04,
+   -0.0838,
+   -0.0632,
+   0.0121
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "잡지 않은 접시가 팔이나 다른 물체에 부딪혀 26도 기울어짐 (아래로 2cm 이동) (작업 대상 아님); 단계 접근"
+ },
+ {
+  "event_id": "C1s04_t07_i20_e04",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.032,
+   0.0783,
+   -0.1482,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "en",
+  "text": "basket got hooked on the open fingers and was lifted 6cm without a proper grasp (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1s04_t07_i20_e04",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.032,
+   0.0783,
+   -0.1482,
+   0.0778
+  ],
+  "qtype": "situation",
+  "lang": "ko",
+  "text": "바구니가 제대로 잡히지 않은 채 손가락에 걸려 6cm 들림 (작업 대상 아님); 단계 접근"
+ },
+ {
+  "event_id": "AWRRM_s3_t00_i42_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "butter_1",
+  "vec": [
+   0.0238,
+   -0.0438,
+   -0.2317,
+   0.0017
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 24cm away from the butter box; nothing was grasped; butter box 2cm ahead, 4cm right, 23cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s07_t06_i23_e06",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0188,
+   -0.001,
+   0.0034,
+   0.0461
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed to 4.6cm at the chocolate pudding but it did not lift; chocolate pudding 2cm ahead of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s19_t06_i48_e01",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1748,
+   0.0531,
+   -0.164,
+   0.0014
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 25cm away from the chocolate pudding; nothing was grasped; chocolate pudding 17cm behind, 5cm left, 16cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s16_t06_i05_e00",
+  "failure_type": "grasp_miss",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1546,
+   -0.0017,
+   0.0032,
+   0.001
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed fully on nothing at the chocolate pudding but it did not lift; chocolate pudding 15cm behind of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s03_t00_i17_e10",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0466,
+   -0.0858,
+   -0.1886,
+   0.0018
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 5cm behind, 9cm right, 19cm below of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s06_t00_i33_e03",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0056,
+   -0.0756,
+   -0.0683,
+   0.0084
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed to 0.8cm at the alphabet soup can but it did not lift; alphabet soup can 8cm right, 7cm below of gripper; no finger contact; phase grasp"
+ },
+ {
+  "event_id": "C1s17_t00_i14_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "tomato_sauce_1",
+  "vec": [
+   -0.1007,
+   -0.0503,
+   -0.1713,
+   0.0017
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 20cm away from the tomato sauce can; nothing was grasped; tomato sauce can 10cm behind, 5cm right, 17cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s05_t04_i08_e04",
+  "failure_type": "grasp_miss",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   -0.2072,
+   0.0692,
+   -0.1568,
+   0.0013
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 27cm away from the white mug; nothing was grasped; white mug 21cm behind, 7cm left, 16cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s09_t04_i19_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.1137,
+   -0.1385,
+   -0.4246,
+   0.004
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 46cm away from the yellow and white mug; nothing was grasped; yellow and white mug 11cm behind, 14cm right, 42cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s11_t00_i33_e07",
+  "failure_type": "grasp_miss",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0429,
+   -0.025,
+   -0.2146,
+   0.0015
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed fully on nothing at the alphabet soup can but it did not lift; alphabet soup can 4cm behind, 2cm right, 21cm below of gripper; fingers touched it; phase grasp"
+ },
+ {
+  "event_id": "C1s09_t00_i25_e09",
+  "failure_type": "grasp_miss",
+  "target_object": "milk_1",
+  "vec": [
+   0.007,
+   -0.1121,
+   -0.1877,
+   0.0017
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 22cm away from the milk carton; nothing was grasped; milk carton 11cm right, 19cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1_t04_i06_e05",
+  "failure_type": "grasp_miss",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1176,
+   -0.7222,
+   -0.038,
+   0.0021
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper closed in mid-air 73cm away from the yellow and white mug; nothing was grasped; yellow and white mug 12cm ahead, 72cm right, 4cm below of gripper; phase grasp"
+ },
+ {
+  "event_id": "BC_s3_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0356,
+   0.1504,
+   0.0104,
+   0.0251
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: book slipped out of the closed gripper while carrying and fell 8cm; book 4cm ahead, 15cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s12_t01_i19_e08",
+  "failure_type": "drop",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0092,
+   -0.003,
+   -0.0092,
+   0.0422
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper opened too early and the cream cheese box fell 11cm without reaching the goal; cream cheese box right at of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s09_t08_i33_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   -0.0016,
+   0.0234,
+   -0.0493,
+   0.0735
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper opened too early and the moka pot fell 15cm without reaching the goal; moka pot 2cm left, 5cm below of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s13_t05_i46_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0376,
+   0.1443,
+   0.0109,
+   0.0319
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: book slipped out of the closed gripper while carrying and fell 10cm; book 4cm ahead, 14cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1b_t05_i24_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0247,
+   0.1479,
+   0.0115,
+   0.0298
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: book slipped out of the closed gripper while carrying and fell 10cm; book 2cm ahead, 15cm left, 1cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s13_t05_i38_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   0.0226,
+   0.0699,
+   -0.1232,
+   0.0321
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: book slipped out of the closed gripper while carrying and fell 5cm; book 2cm ahead, 7cm left, 12cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s15_t08_i46_e01",
+  "failure_type": "drop",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0165,
+   -0.0191,
+   -0.0736,
+   0.0437
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper opened too early and the moka pot fell 14cm without reaching the goal; moka pot 2cm ahead, 2cm right, 7cm below of gripper when it fell; phase place"
+ },
+ {
+  "event_id": "C1s07_t00_i17_e09",
+  "failure_type": "drop",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.0311,
+   0.0008,
+   -0.0841,
+   0.0274
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: alphabet soup can slipped out of the closed gripper while carrying and fell 6cm; alphabet soup can 3cm behind, 8cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s18_t01_i00_e02",
+  "failure_type": "drop",
+  "target_object": "basket_1",
+  "vec": [
+   -0.0205,
+   0.0779,
+   -0.1349,
+   0.0144
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: gripper opened too early and the basket fell 5cm without reaching the goal; basket 2cm behind, 8cm left, 13cm below of gripper when it fell (picked up the wrong object: basket is not a task object); phase place"
+ },
+ {
+  "event_id": "C1s03_t08_i02_e00",
+  "failure_type": "drop",
+  "target_object": "moka_pot_2",
+  "vec": [
+   -0.0022,
+   0.0402,
+   -0.1067,
+   0.0284
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: moka pot slipped out of the closed gripper while carrying and fell 5cm; moka pot 4cm left, 11cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "AWRT3K_s1_t06_i49_e00",
+  "failure_type": "drop",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0205,
+   -0.0253,
+   -0.1157,
+   0.0075
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: white mug slipped out of the closed gripper while carrying and fell 6cm; white mug 2cm ahead, 3cm right, 12cm below of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s04_t05_i05_e00",
+  "failure_type": "drop",
+  "target_object": "black_book_1",
+  "vec": [
+   -0.0878,
+   0.065,
+   0.1089,
+   0.0085
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: book slipped out of the closed gripper while carrying and fell 3cm; book 9cm behind, 6cm left, 11cm above of gripper when it fell; phase transport"
+ },
+ {
+  "event_id": "C1s12_t08_i46_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_2",
+  "vec": [
+   0.1896,
+   0.1549,
+   0.0192,
+   0.0773
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 3.0s with gripper open, away from any object; nearest moka pot is 19cm ahead, 15cm left, 2cm above of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t04_i01_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0492,
+   -0.1126,
+   -0.4191,
+   0.0798
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 2.1s with gripper open, away from any object; nearest yellow and white mug is 5cm behind, 11cm right, 42cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t09_i37_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1132,
+   -0.1886,
+   -0.0195,
+   0.08
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 5.8s with gripper open, away from any object; nearest yellow and white mug is 11cm ahead, 19cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1b_t02_i06_e00",
+  "failure_type": "stall",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.2415,
+   -0.2359,
+   0.0352,
+   0.0797
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 2.7s with gripper open, away from any object; nearest moka pot is 24cm ahead, 24cm right, 4cm above of gripper; phase approach; recovered later"
+ },
+ {
+  "event_id": "C1s13_t06_i12_e05",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.1544,
+   -0.0618,
+   0.0032,
+   0.0772
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 2.7s with gripper open, away from any object; nearest chocolate pudding is 15cm behind, 6cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s11_t04_i06_e02",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   -0.0087,
+   -0.0885,
+   -0.2986,
+   0.0798
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 2.2s with gripper open, away from any object; nearest yellow and white mug is 9cm right, 30cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s14_t06_i42_e08",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0689,
+   -0.1077,
+   0.0004,
+   0.0074
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 3.8s with gripper closed, away from any object; nearest white mug is 7cm ahead, 11cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s06_t06_i23_e01",
+  "failure_type": "stall",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0222,
+   -0.0079,
+   0.0041,
+   0.0458
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 11.4s with gripper closed near the chocolate pudding; chocolate pudding 2cm ahead of gripper; phase grasp"
+ },
+ {
+  "event_id": "C1s11_t03_i29_e00",
+  "failure_type": "stall",
+  "target_object": "akita_black_bowl_1",
+  "vec": [
+   -0.0339,
+   0.0863,
+   0.0021,
+   0.0795
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 8.9s with gripper open near the black bowl; black bowl 3cm behind, 9cm left of gripper; phase approach; recovered later"
+ },
+ {
+  "event_id": "C1s03_t06_i42_e02",
+  "failure_type": "stall",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0407,
+   -0.1138,
+   -0.0016,
+   0.0768
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 2.1s with gripper open, away from any object; nearest white mug is 4cm ahead, 11cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s08_t09_i37_e00",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1411,
+   -0.2385,
+   -0.0246,
+   0.0791
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 7.7s with gripper open, away from any object; nearest yellow and white mug is 14cm ahead, 24cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t09_i32_e01",
+  "failure_type": "stall",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1612,
+   -0.1702,
+   -0.017,
+   0.0789
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: robot stopped moving for 9.5s with gripper open, away from any object; nearest yellow and white mug is 16cm ahead, 17cm right, 2cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t01_i17_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.0228,
+   -0.3437,
+   -0.1982,
+   0.0779
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 2cm behind, 34cm right, 20cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s19_t07_i30_e05",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   0.0048,
+   -0.0807,
+   -0.0672,
+   0.0778
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 8cm right, 7cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s13_t00_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "alphabet_soup_1",
+  "vec": [
+   -0.1106,
+   -0.0034,
+   -0.1373,
+   0.078
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/2 goals done; unfinished alphabet soup can is 11cm behind, 14cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s08_t07_i04_e06",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1099,
+   -0.1755,
+   -0.1403,
+   0.0774
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/2 goals done; unfinished cream cheese box is 11cm behind, 18cm right, 14cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t07_i17_e07",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1406,
+   0.0055,
+   -0.0977,
+   0.0797
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/2 goals done; unfinished cream cheese box is 14cm behind, 10cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s17_t07_i13_e04",
+  "failure_type": "timeout",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.2343,
+   -0.1239,
+   -0.2287,
+   0.0778
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 1/2 goals done; unfinished cream cheese box is 23cm behind, 12cm right, 23cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s05_t01_i37_e05",
+  "failure_type": "timeout",
+  "target_object": "butter_1",
+  "vec": [
+   0.013,
+   -0.0086,
+   -0.0405,
+   0.0782
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 1/2 goals done; unfinished butter box is 1cm ahead, 4cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s19_t05_i36_e06",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2318,
+   0.2826,
+   -0.1527,
+   0.001
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/1 goals done; unfinished book is 23cm ahead, 28cm left, 15cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s15_t05_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "black_book_1",
+  "vec": [
+   0.2645,
+   0.1192,
+   0.0405,
+   0.0769
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/1 goals done; unfinished book is 26cm ahead, 12cm left, 4cm above of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t06_i03_e02",
+  "failure_type": "timeout",
+  "target_object": "porcelain_mug_1",
+  "vec": [
+   0.0718,
+   -0.0775,
+   -0.004,
+   0.0462
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 1/2 goals done; unfinished white mug is 7cm ahead, 8cm right of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s18_t09_i44_e01",
+  "failure_type": "timeout",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1172,
+   -0.1984,
+   -0.0479,
+   0.0019
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 0/2 goals done; unfinished yellow and white mug is 12cm ahead, 20cm right, 5cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1s16_t08_i38_e00",
+  "failure_type": "timeout",
+  "target_object": "moka_pot_1",
+  "vec": [
+   0.0964,
+   0.1307,
+   -0.0337,
+   0.0782
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: episode timed out at 26s with 2/3 goals done; unfinished moka pot is 10cm ahead, 13cm left, 3cm below of gripper; phase approach"
+ },
+ {
+  "event_id": "C1_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.027,
+   -0.0361,
+   -0.1506,
+   0.0103
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the arm or another object and tilted 22 degrees without being grasped (moved 1cm above) (not a task object); phase transport"
+ },
+ {
+  "event_id": "C1s06_t07_i04_e04",
+  "failure_type": "collision",
+  "target_object": "cream_cheese_1",
+  "vec": [
+   -0.1159,
+   -0.0118,
+   -0.1013,
+   0.0794
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: cream cheese box was pushed 11cm behind by the arm or another object without being grasped; phase approach"
+ },
+ {
+  "event_id": "C1s11_t06_i46_e02",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   0.0568,
+   -0.0212,
+   0.0035,
+   0.0251
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: chocolate pudding was pushed 3cm ahead by the arm or another object without being grasped; phase grasp; recovered later"
+ },
+ {
+  "event_id": "C1b_t04_i01_e01",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   0.0165,
+   0.0191,
+   -0.0669,
+   0.0062
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the arm or another object and tilted 22 degrees without being grasped (moved 2cm below) (not a task object); phase grasp; recovered later"
+ },
+ {
+  "event_id": "C1s14_t04_i38_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0399,
+   -0.0251,
+   -0.1473,
+   0.0103
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the arm or another object and tilted 24 degrees without being grasped (moved 2cm above) (not a task object); phase transport; recovered later"
+ },
+ {
+  "event_id": "C1b_t09_i35_e02",
+  "failure_type": "collision",
+  "target_object": "white_yellow_mug_1",
+  "vec": [
+   0.1315,
+   -0.0393,
+   -0.137,
+   0.0802
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: yellow and white mug was bumped by the arm or another object and tilted 27 degrees without being grasped (moved 5cm ahead, 6cm left); phase approach"
+ },
+ {
+  "event_id": "C1s19_t04_i06_e00",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.0377,
+   -0.0454,
+   -0.1441,
+   0.0164
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the arm or another object and tilted 23 degrees without being grasped (moved 2cm above) (not a task object); phase transport"
+ },
+ {
+  "event_id": "C1_t06_i48_e09",
+  "failure_type": "collision",
+  "target_object": "chocolate_pudding_1",
+  "vec": [
+   -0.0458,
+   0.0025,
+   -0.0029,
+   0.0538
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: chocolate pudding was bumped by the fingers and tilted 28 degrees without being grasped (moved right at); phase grasp"
+ },
+ {
+  "event_id": "C1s11_t07_i20_e03",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.0225,
+   0.1,
+   -0.1743,
+   0.079
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: basket got hooked on the open fingers and was lifted 6cm without a proper grasp (not a task object); phase approach"
+ },
+ {
+  "event_id": "AWRT3K_s3_t06_i46_e08",
+  "failure_type": "collision",
+  "target_object": "plate_1",
+  "vec": [
+   -0.0162,
+   -0.0737,
+   -0.0332,
+   0.0775
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the fingers and tilted 24 degrees without being grasped (moved 1cm left) (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1b_t04_i32_e01",
+  "failure_type": "collision",
+  "target_object": "plate_2",
+  "vec": [
+   0.04,
+   -0.0838,
+   -0.0632,
+   0.0121
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: plate was bumped by the arm or another object and tilted 26 degrees without being grasped (moved 2cm below) (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1s04_t07_i20_e04",
+  "failure_type": "collision",
+  "target_object": "basket_1",
+  "vec": [
+   0.032,
+   0.0783,
+   -0.1482,
+   0.0778
+  ],
+  "qtype": "recovery",
+  "lang": "en",
+  "text": "how did the robot recover after: basket got hooked on the open fingers and was lifted 6cm without a proper grasp (not a task object); phase approach"
+ },
+ {
+  "event_id": "C1s07_t08_i33",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 8,
+  "outcome": "failure",
+  "text": "put both moka pots on the stove. final outcome: failure"
+ },
+ {
+  "event_id": "C1s15_t08_i13",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 8,
+  "outcome": "failure",
+  "text": "put both moka pots on the stove. final outcome: failure"
+ },
+ {
+  "event_id": "C1s15_t09_i15",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 9,
+  "outcome": "success",
+  "text": "put the yellow and white mug in the microwave and close it. final outcome: success"
+ },
+ {
+  "event_id": "AWRT_s3_t09_i40",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 9,
+  "outcome": "success",
+  "text": "put the yellow and white mug in the microwave and close it. final outcome: success"
+ },
+ {
+  "event_id": "C1s08_t05_i07",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 5,
+  "outcome": "success",
+  "text": "pick up the book and place it in the back compartment of the caddy. final outcome: success"
+ },
+ {
+  "event_id": "AWRT3K_s2_t05_i46",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 5,
+  "outcome": "success",
+  "text": "pick up the book and place it in the back compartment of the caddy. final outcome: success"
+ },
+ {
+  "event_id": "C1s11_t01_i17",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 1,
+  "outcome": "failure",
+  "text": "put both the cream cheese box and the butter in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s19_t01_i19",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 1,
+  "outcome": "failure",
+  "text": "put both the cream cheese box and the butter in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s12_t00_i25",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 0,
+  "outcome": "failure",
+  "text": "put both the alphabet soup and the tomato sauce in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s11_t00_i17",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 0,
+  "outcome": "failure",
+  "text": "put both the alphabet soup and the tomato sauce in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s12_t02_i33",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 2,
+  "outcome": "success",
+  "text": "turn on the stove and put the moka pot on it. final outcome: success"
+ },
+ {
+  "event_id": "C1s08_t02_i09",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 2,
+  "outcome": "success",
+  "text": "turn on the stove and put the moka pot on it. final outcome: success"
+ },
+ {
+  "event_id": "C1s15_t09_i46",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 9,
+  "outcome": "failure",
+  "text": "put the yellow and white mug in the microwave and close it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s09_t09_i32",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 9,
+  "outcome": "failure",
+  "text": "put the yellow and white mug in the microwave and close it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s15_t03_i45",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 3,
+  "outcome": "success",
+  "text": "put the black bowl in the bottom drawer of the cabinet and close it. final outcome: success"
+ },
+ {
+  "event_id": "C1s09_t03_i36",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 3,
+  "outcome": "success",
+  "text": "put the black bowl in the bottom drawer of the cabinet and close it. final outcome: success"
+ },
+ {
+  "event_id": "C1_t06_i27",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 6,
+  "outcome": "failure",
+  "text": "put the white mug on the plate and put the chocolate pudding to the right of the plate. final outcome: failure"
+ },
+ {
+  "event_id": "AWRT_s2_t06_i48",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 6,
+  "outcome": "failure",
+  "text": "put the white mug on the plate and put the chocolate pudding to the right of the plate. final outcome: failure"
+ },
+ {
+  "event_id": "C1s18_t04_i37",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 4,
+  "outcome": "success",
+  "text": "put the white mug on the left plate and put the yellow and white mug on the right plate. final outcome: success"
+ },
+ {
+  "event_id": "C1s14_t04_i04",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 4,
+  "outcome": "success",
+  "text": "put the white mug on the left plate and put the yellow and white mug on the right plate. final outcome: success"
+ },
+ {
+  "event_id": "C1s10_t04_i13",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 4,
+  "outcome": "failure",
+  "text": "put the white mug on the left plate and put the yellow and white mug on the right plate. final outcome: failure"
+ },
+ {
+  "event_id": "C1s10_t04_i02",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 4,
+  "outcome": "failure",
+  "text": "put the white mug on the left plate and put the yellow and white mug on the right plate. final outcome: failure"
+ },
+ {
+  "event_id": "C1s07_t07_i30",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 7,
+  "outcome": "failure",
+  "text": "put both the alphabet soup and the cream cheese box in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s04_t07_i30",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 7,
+  "outcome": "failure",
+  "text": "put both the alphabet soup and the cream cheese box in the basket. final outcome: failure"
+ },
+ {
+  "event_id": "C1s13_t05_i44",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 5,
+  "outcome": "failure",
+  "text": "pick up the book and place it in the back compartment of the caddy. final outcome: failure"
+ },
+ {
+  "event_id": "C1s15_t05_i07",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 5,
+  "outcome": "failure",
+  "text": "pick up the book and place it in the back compartment of the caddy. final outcome: failure"
+ },
+ {
+  "event_id": "C1s03_t08_i28",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 8,
+  "outcome": "success",
+  "text": "put both moka pots on the stove. final outcome: success"
+ },
+ {
+  "event_id": "C1s09_t08_i28",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 8,
+  "outcome": "success",
+  "text": "put both moka pots on the stove. final outcome: success"
+ },
+ {
+  "event_id": "C1s07_t03_i29",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 3,
+  "outcome": "failure",
+  "text": "put the black bowl in the bottom drawer of the cabinet and close it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s09_t03_i39",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 3,
+  "outcome": "failure",
+  "text": "put the black bowl in the bottom drawer of the cabinet and close it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s07_t02_i39",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 2,
+  "outcome": "failure",
+  "text": "turn on the stove and put the moka pot on it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s10_t02_i33",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 2,
+  "outcome": "failure",
+  "text": "turn on the stove and put the moka pot on it. final outcome: failure"
+ },
+ {
+  "event_id": "C1s19_t07_i17",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 7,
+  "outcome": "success",
+  "text": "put both the alphabet soup and the cream cheese box in the basket. final outcome: success"
+ },
+ {
+  "event_id": "C1s15_t07_i13",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 7,
+  "outcome": "success",
+  "text": "put both the alphabet soup and the cream cheese box in the basket. final outcome: success"
+ },
+ {
+  "event_id": "C1s13_t06_i49",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 6,
+  "outcome": "success",
+  "text": "put the white mug on the plate and put the chocolate pudding to the right of the plate. final outcome: success"
+ },
+ {
+  "event_id": "C1s15_t06_i12",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 6,
+  "outcome": "success",
+  "text": "put the white mug on the plate and put the chocolate pudding to the right of the plate. final outcome: success"
+ },
+ {
+  "event_id": "AWRRM_s1_t01_i48",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 1,
+  "outcome": "success",
+  "text": "put both the cream cheese box and the butter in the basket. final outcome: success"
+ },
+ {
+  "event_id": "C1s03_t01_i41",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 1,
+  "outcome": "success",
+  "text": "put both the cream cheese box and the butter in the basket. final outcome: success"
+ },
+ {
+  "event_id": "C1s09_t00_i33",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 0,
+  "outcome": "success",
+  "text": "put both the alphabet soup and the tomato sauce in the basket. final outcome: success"
+ },
+ {
+  "event_id": "C1s17_t00_i09",
+  "failure_type": "",
+  "target_object": "",
+  "vec": null,
+  "qtype": "outcome",
+  "lang": "en",
+  "task_id": 0,
+  "outcome": "success",
+  "text": "put both the alphabet soup and the tomato sauce in the basket. final outcome: success"
+ }
+]

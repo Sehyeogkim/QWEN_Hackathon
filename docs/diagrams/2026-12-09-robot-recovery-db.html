@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실패 읽힘·복구·DB 층</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#c9c6bd;--box:#fff;--accent:#b4532a}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecebe6;--muted:#a3a19a;--line:#4a4842;--box:#22211e;--accent:#e08a5f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;line-height:1.35;margin:0 0 8px}
+.muted{color:var(--muted)}
+svg{width:100%;height:auto;display:block;margin:20px 0}
+svg text{fill:var(--fg);font:13px system-ui,"Malgun Gothic",sans-serif}
+svg .small{fill:var(--muted);font-size:11px}
+svg rect{fill:var(--box);stroke:var(--line);stroke-width:1.2}
+svg .hot{stroke:var(--accent);stroke-width:2}
+svg path{stroke:var(--muted);stroke-width:1.4;fill:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>롤아웃마다 성공·실패 읽힘·복구 방법을 붙였고, 상세 스텝은 SQLite에 두고 학습용 shard로도 꺼낸다</h1>
+<p class="muted">2026-12-09 · robot_data 2차 · 스펙 <a href="../../specs/memory-schema.md">specs/memory-schema.md</a> "중간 산출물"</p>
+<svg viewBox="0 0 900 330" role="img" aria-label="사건에서 복구, DB, 학습 export까지 흐름">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
+<rect x="10" y="20" width="190" height="80" rx="8"/>
+<text x="24" y="46">detect.py 사건</text>
+<text x="24" y="66" class="small">grasp_miss·drop·collision</text>
+<text x="24" y="84" class="small">stall·timeout</text>
+<rect x="250" y="20" width="200" height="80" rx="8" class="hot"/>
+<text x="264" y="46">recover.readable</text>
+<text x="264" y="66" class="small">high/medium/low + rule_evidence</text>
+<text x="264" y="84" class="small">거리·접촉·직후 잡기 성공</text>
+<rect x="500" y="20" width="200" height="80" rx="8" class="hot"/>
+<text x="514" y="46">recover.build</text>
+<text x="514" y="66" class="small">medium+ 실패 묶음 → 회복?</text>
+<text x="514" y="84" class="small">phases·method·이야기 문장</text>
+<rect x="750" y="20" width="140" height="44" rx="8"/>
+<text x="762" y="47">events.jsonl</text>
+<rect x="750" y="76" width="140" height="44" rx="8"/>
+<text x="762" y="103">recoveries.jsonl</text>
+<rect x="750" y="132" width="140" height="44" rx="8"/>
+<text x="762" y="159">episodes.jsonl</text>
+<rect x="500" y="200" width="200" height="90" rx="8" class="hot"/>
+<text x="514" y="226">build_db.py</text>
+<text x="514" y="246" class="small">memory.sqlite 554MB</text>
+<text x="514" y="264" class="small">recovery_steps 176만 행</text>
+<rect x="250" y="200" width="200" height="90" rx="8" class="hot"/>
+<text x="264" y="226">export_train.py</text>
+<text x="264" y="246" class="small">obs·action·reward·done npz</text>
+<text x="264" y="264" class="small">+ mp4 프레임 구간 참조</text>
+<rect x="10" y="200" width="190" height="90" rx="8"/>
+<text x="24" y="226">AutoRAG 카드</text>
+<text x="24" y="246" class="small">memory_id로 DB 조회</text>
+<text x="24" y="264" class="small">(robot_schema S5)</text>
+<path d="M200,60 H248" marker-end="url(#a)"/>
+<path d="M450,60 H498" marker-end="url(#a)"/>
+<path d="M700,45 H748" marker-end="url(#a)"/>
+<path d="M700,80 Q725,95 748,98" marker-end="url(#a)"/>
+<path d="M700,95 Q725,140 748,152" marker-end="url(#a)"/>
+<path d="M820,176 V245 H702" marker-end="url(#a)"/>
+<path d="M500,245 H452" marker-end="url(#a)"/>
+<path d="M500,275 Q350,310 202,265" marker-end="url(#a)"/>
+</svg>
+<table>
+<tr><th>롤아웃 분류</th><th>수</th></tr>
+<tr><td>최종 성공 + 중간 실패 읽힘 (복구 성공 후보)</td><td>320</td></tr>
+<tr><td>최종 성공 + 중간 실패 없음</td><td>5,073</td></tr>
+<tr><td>최종 실패 + 중간 실패 읽힘</td><td>4,720</td></tr>
+<tr><td>최종 실패 + 시간 초과만</td><td>1,087</td></tr>
+</table>
+<p>바뀐 파일: <code>tools/recover.py</code>(새), <code>tools/detect.py</code>(들고 있는 물체·걸려 들림 처리, recoveries 출력), <code>tools/build_db.py</code>(새), <code>tools/export_train.py</code>(새), <code>tools/stats.py</code>, <code>tools/peek.py</code>.</p>
+<p>영상으로 찾은 오판: 열린 손가락에 걸려 들린 바구니를 들고 다니는 장면을 잡기 실패·충돌로 셈 → '걸려 들림'(collision high)으로 바꾸고, 들고 있는 동안의 닫힘·움직임은 사건에서 뺌.</p>
+</main>
+</body>
+</html>

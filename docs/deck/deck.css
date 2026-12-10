@@ -1,0 +1,100 @@
+@font-face{font-family:"Hand";src:url(fonts/Excalifont.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF,U+2212,U+2260-2265}
+@font-face{font-family:"Hand";src:url(fonts/Gaegu-Bold.woff2) format("woff2");size-adjust:122%;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7AF,U+FF00-FFEF}
+@font-face{font-family:"Label";src:url(fonts/ComicShanns.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF,U+2212,U+2260-2265}
+@font-face{font-family:"Label";src:url(fonts/Gaegu-Regular.woff2) format("woff2");size-adjust:122%;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7AF,U+FF00-FFEF}
+
+:root{
+  --paper:#fbfbfa;--ink:#1e1e1e;--soft:#868e96;--faint:#ced4da;
+  --accent:#d6737e;
+  --blue:#1971c2;--green:#2f9e44;--red:#e03131;--violet:#9c36b5;--orange:#f08c00;--gray:#868e96;
+  --blue-t:#e7f5ff;--green-t:#ebfbee;--red-t:#fff5f5;--violet-t:#f8f0fc;--orange-t:#fff9db;--gray-t:#f1f3f5;
+  --stroke:2px;--radius:6px;
+  --stage:#e9e9e7
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--stage);overflow:hidden}
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;
+  background:var(--paper);color:var(--ink);font-family:"Hand",sans-serif;
+  display:none;flex-direction:column;align-items:center;padding:110px 140px 120px;
+  transform:scale(var(--k,1));word-break:keep-all
+}
+.slide.on{display:flex}
+.slide h1,.slide h2{font-weight:400;margin:0;text-align:center;letter-spacing:.01em;line-height:1.15}
+.slide h2{font-size:84px;margin-bottom:70px}
+.slide h1{font-size:170px;white-space:nowrap}
+.slide .sub{font-size:72px;color:var(--accent);margin:10px 0 0;text-align:center}
+.slide .cap{font-size:38px;margin:0;text-align:center}
+.slide .note{font-family:"Label";font-size:30px;color:var(--soft)}
+.slide .body{flex:1;width:100%;display:flex;align-items:center;justify-content:center;gap:60px}
+.slide .hand{position:absolute;right:56px;bottom:40px;font-family:"Hand";font-size:30px;color:var(--accent)}
+.slide .bar{position:absolute;left:0;bottom:0;height:12px;background:var(--ink);border-radius:0 6px 6px 0}
+.slide .count{position:absolute;left:56px;bottom:40px;font-family:"Label";font-size:24px;color:var(--faint)}
+
+.statement{justify-content:center}
+.statement .body{flex:0}
+.statement .cap{position:absolute;left:0;right:0;bottom:120px}
+
+.box{
+  font-family:"Label";font-size:34px;line-height:1.3;text-align:center;
+  border:var(--stroke) solid var(--c,var(--ink));background:var(--t,transparent);border-radius:var(--radius);
+  padding:22px 40px;min-width:420px
+}
+.box.blue{--c:var(--blue)}.box.green{--c:var(--green)}.box.red{--c:var(--red)}
+.box.violet{--c:var(--violet)}.box.orange{--c:var(--orange)}.box.gray{--c:var(--gray)}
+.box.fill.blue{--t:var(--blue-t)}.box.fill.green{--t:var(--green-t)}.box.fill.red{--t:var(--red-t)}
+.box.fill.violet{--t:var(--violet-t)}.box.fill.orange{--t:var(--orange-t)}.box.fill.gray{--t:var(--gray-t)}
+.box.solid{background:var(--c);color:#fff}
+.box.hero{border-width:4px;min-width:520px;min-height:340px;display:flex;flex-direction:column;justify-content:center;font-family:"Hand";font-size:52px}
+.box.hero small{font-family:"Label";font-size:26px;color:var(--soft);margin-top:10px}
+.box small{display:block;font-size:24px;color:var(--soft)}
+
+.stack{display:flex;flex-direction:column;gap:36px}
+.row{display:flex;gap:40px;align-items:center}
+.plus{font-family:"Hand";font-size:90px;line-height:1}
+
+.group{border:2px dashed var(--faint);border-radius:var(--radius);padding:56px 40px 40px;position:relative;display:flex;flex-wrap:wrap;gap:40px;align-content:flex-start}
+.group>.label{position:absolute;left:16px;top:10px;font-family:"Label";font-size:26px}
+.group .box{min-width:300px;font-size:30px;padding:18px 28px}
+.kicker{font-family:"Hand";font-size:40px;align-self:flex-start;margin:0 0 18px}
+
+.cards{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:40px;width:100%}
+.cards .box{min-width:0;display:flex;flex-direction:column;gap:14px;padding:40px 30px;font-size:32px}
+.cards .box b{font-family:"Hand";font-weight:400;font-size:48px}
+
+.chart{width:1480px;height:640px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.chart text{font-family:"Label";fill:var(--ink)}
+.chart .tick{font-size:20px;fill:var(--soft)}
+.chart .val{font-size:26px}
+
+.shot{border:var(--stroke) solid var(--ink);border-radius:var(--radius);max-height:620px;max-width:1400px;overflow:hidden;background:#fff}
+.shot img{display:block;max-width:100%;max-height:620px}
+.link{font-family:"Hand";font-size:36px;color:#364fc7;text-decoration:underline}
+
+.quote{font-family:"Hand";font-size:76px;line-height:1.35;text-align:center;max-width:1500px}
+.quote em{font-style:normal;color:var(--accent)}
+
+.list{font-family:"Label";font-size:40px;line-height:1.7;margin:0;padding:0;list-style:none}
+.list li::before{content:"– ";color:var(--soft)}
+
+.in{opacity:0}
+.slide.on .in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.16s + .1s)}
+.slide.on .draw{stroke-dasharray:1;animation:draw .8s ease-out both;animation-delay:calc(var(--i,0)*.16s + .1s)}
+.chart .grow{transform-box:fill-box;transform-origin:50% 100%}
+.slide.on .chart .grow{animation:grow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .2s)}
+.slide.on .chart .val{animation:fade .4s both;animation-delay:calc(var(--i,0)*.12s + .7s)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}15%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.in{opacity:1}.slide.on .in,.slide.on .draw,.slide.on .chart .grow,.slide.on .chart .val{animation:none}}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:none;height:auto}
+  .deck{position:static}
+  .in{opacity:1}.slide .in,.slide .draw,.slide .chart *{animation:none!important}
+  .slide{display:flex!important;position:relative;left:0;top:0;margin:0;transform:none;page-break-after:always;break-after:page}
+}

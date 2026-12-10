@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>롤아웃 zip → 실패 사건 JSONL</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#c9c6bd;--box:#ffffff;--accent:#b4532a;--ok:#2f6f4f}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecebe6;--muted:#a3a19a;--line:#4a4842;--box:#22211e;--accent:#e08a5f;--ok:#7cc29c}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;line-height:1.35;margin:0 0 8px}
+p,li{color:var(--fg)}
+.muted{color:var(--muted)}
+svg{width:100%;height:auto;display:block;margin:20px 0}
+svg text{fill:var(--fg);font:13px system-ui,"Malgun Gothic",sans-serif}
+svg .small{fill:var(--muted);font-size:11px}
+svg rect{fill:var(--box);stroke:var(--line);stroke-width:1.2}
+svg .hot{stroke:var(--accent);stroke-width:2}
+svg path{stroke:var(--muted);stroke-width:1.4;fill:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>다운로드 중인 LIBERO-Long zip을 로컬 헤더로 읽어, 규칙 기반 실패 사건 JSONL을 만들었다</h1>
+<p class="muted">2026-12-09 · robot_data 워커 · 관련 스펙 <a href="../../specs/memory-schema.md">specs/memory-schema.md</a> ("입력 데이터", "중간 산출물", "실패 자동 판정")</p>
+
+<svg viewBox="0 0 900 360" role="img" aria-label="zip에서 jsonl까지 데이터 흐름">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
+<rect x="10" y="30" width="200" height="86" rx="8"/>
+<text x="24" y="56">OneDrive zip (읽기 전용)</text>
+<text x="24" y="76" class="small">.crdownload: PK\x03\x04 헤더 순회</text>
+<text x="24" y="94" class="small">ZIP64 크기 = extra 0x0001</text>
+<text x="24" y="110" class="small">.zip: zipfile 사용</text>
+
+<rect x="270" y="30" width="190" height="86" rx="8" class="hot"/>
+<text x="284" y="56">tools/zipwalk.py</text>
+<text x="284" y="76" class="small">meta.json(DEFLATE)·steps.npz</text>
+<text x="284" y="94" class="small">메모리에서만 풀기, mp4 안 풂</text>
+
+<rect x="520" y="30" width="190" height="86" rx="8" class="hot"/>
+<text x="534" y="56">tools/detect.py</text>
+<text x="534" y="76" class="small">Rollout: 폭·닫기 명령·물체 z</text>
+<text x="534" y="94" class="small">접촉·goal_true</text>
+
+<rect x="520" y="160" width="190" height="170" rx="8"/>
+<text x="534" y="184">판정 규칙</text>
+<text x="534" y="206" class="small">grasp_miss: 닫았는데 +1cm 안 들림</text>
+<text x="534" y="226" class="small">drop: 운반 중 빠짐 / 일찍 놓음</text>
+<text x="534" y="246" class="small">stall: 2초 정지</text>
+<text x="534" y="266" class="small">timeout: 520스텝 실패</text>
+<text x="534" y="286" class="small">collision: 3cm 밀림·20도 기울</text>
+<text x="534" y="310" class="small">+ phase, recovered_later, 문장</text>
+
+<rect x="760" y="30" width="130" height="50" rx="8"/>
+<text x="772" y="60">episodes.jsonl</text>
+<rect x="760" y="100" width="130" height="50" rx="8"/>
+<text x="772" y="130">events.jsonl</text>
+<rect x="760" y="250" width="130" height="60" rx="8" class="hot"/>
+<text x="772" y="276">tools/stats.py</text>
+<text x="772" y="294" class="small">→ sample_check.md</text>
+
+<rect x="270" y="190" width="190" height="80" rx="8"/>
+<text x="284" y="214">tools/peek.py</text>
+<text x="284" y="234" class="small">exterior.mp4 1개만 data/peek/</text>
+<text x="284" y="252" class="small">ffmpeg 타일로 눈 확인</text>
+
+<path d="M210,73 H268" marker-end="url(#a)"/>
+<path d="M460,73 H518" marker-end="url(#a)"/>
+<path d="M615,116 V158" marker-end="url(#a)"/>
+<path d="M710,60 H758" marker-end="url(#a)"/>
+<path d="M710,100 Q735,120 758,125" marker-end="url(#a)"/>
+<path d="M825,150 V248" marker-end="url(#a)"/>
+<path d="M365,116 V188" marker-end="url(#a)"/>
+<path d="M460,230 H518" marker-end="url(#a)"/>
+<text x="462" y="222" class="small">임계값 교정</text>
+</svg>
+
+<h2>바뀐 파일</h2>
+<table>
+<tr><th>파일</th><th>역할</th></tr>
+<tr><td><code>tools/zipwalk.py</code></td><td>부분 파일·완료 zip 둘 다에서 (멤버 접두사, meta, npz 배열) 순회. 영상 한 개 꺼내기</td></tr>
+<tr><td><code>tools/detect.py</code></td><td>규칙 판정, 대상 물체·단계·회복, 영/한 문장, (task, init_state) 해시 분할, JSONL 쓰기</td></tr>
+<tr><td><code>tools/stats.py</code></td><td>임계값·근거·개수·영상 확인 표본을 <code>data/sample_check.md</code>로</td></tr>
+<tr><td><code>tools/peek.py</code></td><td>사건 구간 프레임 타일(영상 확인용)</td></tr>
+</table>
+
+<h2>영상 확인으로 고친 것</h2>
+<ul>
+<li>긴 책을 잡고 옮기는데 충돌로 나옴 → 손가락 접촉이 있으면 거리와 무관하게 "잡힘"</li>
+<li>서랍 속 그릇이 서랍 닫힐 때 함께 밀린 것을 충돌로 셈 → 이미 목표를 이룬 물체의 움직임 제외</li>
+<li>오렌지주스 팩 23도 기울어짐을 놓침 → 기울기 임계값 45도 → 20도(45도 이상은 "넘어짐")</li>
+<li>바구니를 잘못 집어 떨어뜨림 → 문장에 "잘못된 물체를 집음" 표시</li>
+</ul>
+</main>
+</body>
+</html>

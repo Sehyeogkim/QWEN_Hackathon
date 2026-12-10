@@ -1,0 +1,19 @@
+{
+ "row": {
+  "combo": "S4-F2",
+  "schema": "S4",
+  "form": "F2",
+  "records": 160,
+  "files": 160,
+  "store_mb": 0.495549,
+  "index_s": 11.798494099988602,
+  "refresh_ok": true,
+  "scanned": 0,
+  "written": 0,
+  "synced": 0,
+  "home_mb": 0.010046,
+  "status": "색인 안 됨",
+  "wall_s": 19.2632794380188
+ },
+ "details": []
+}

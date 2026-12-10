@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>짧은 카드 + DB + 효용 재정렬</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#c9c6bd;--box:#ffffff;--accent:#b4532a;--ok:#2f6f4f;--bar:#8a8780}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecebe6;--muted:#a3a19a;--line:#4a4842;--box:#22211e;--accent:#e08a5f;--ok:#7cc29c;--bar:#77746d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;line-height:1.35;margin:0 0 8px}
+h2{font-size:17px;margin:28px 0 6px}
+.muted{color:var(--muted)}
+svg{width:100%;height:auto;display:block;margin:16px 0}
+svg text{fill:var(--fg);font:13px system-ui,"Malgun Gothic",sans-serif}
+svg .small{fill:var(--muted);font-size:11px}
+svg rect.b{fill:var(--box);stroke:var(--line);stroke-width:1.2}
+svg rect.hot{fill:var(--box);stroke:var(--accent);stroke-width:2}
+svg path{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .bar{fill:var(--bar)}
+svg .barhot{fill:var(--accent)}
+svg .barok{fill:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>AutoRAG lite에는 짧은 Markdown 카드만 색인하고, 상세는 SQLite에서, 결과는 효용으로 재정렬하는 구성이 가장 낫다</h1>
+<p class="muted">2026-12-09 · robot_schema 워커 · 스펙 <a href="../../specs/memory-schema.md">specs/memory-schema.md</a> · 보고서 <a href="../report.md">docs/report.md</a></p>
+
+<h2>무엇을 했나: 후보 S1~S7 × 형태 F1~F4를 조합마다 따로 색인하고 같은 질의로 쟀다</h2>
+<svg viewBox="0 0 900 300" role="img" aria-label="데이터에서 보고서까지 흐름">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
+<rect class="b" x="10" y="20" width="190" height="110" rx="8"/>
+<text x="24" y="44">robot_data 산출물</text>
+<text x="24" y="64" class="small">episodes / events / recoveries.jsonl</text>
+<text x="24" y="82" class="small">memory.sqlite (recovery_steps 176만 행)</text>
+<text x="24" y="100" class="small">card_utility · lessons · contrast_pairs</text>
+<text x="24" y="118" class="small">→ bench/data_snapshot 고정</text>
+
+<rect class="hot" x="240" y="20" width="190" height="110" rx="8"/>
+<text x="254" y="44">tools/build_stores.py</text>
+<text x="254" y="64" class="small">memory 분할, 유형별 40건 표본</text>
+<text x="254" y="82" class="small">S1~S7 카드 + 3라벨, 시각 제거</text>
+<text x="254" y="100" class="small">stores/&lt;S&gt;-&lt;F&gt;/docs</text>
+<text x="254" y="118" class="small">stores/_keys (평가 정답)</text>
+
+<rect class="hot" x="470" y="20" width="190" height="110" rx="8"/>
+<text x="484" y="44">tools/bench.py</text>
+<text x="484" y="64" class="small">홈마다 lite init → refresh --full</text>
+<text x="484" y="82" class="small">CLI·MinSync 지연 콜드1+웜20</text>
+<text x="484" y="100" class="small">질의 220개 hit@5·복구적중@5</text>
+<text x="484" y="118" class="small">tools/dblookup.py SQLite 조회</text>
+
+<rect class="b" x="700" y="20" width="190" height="110" rx="8"/>
+<text x="714" y="44">tools/summarize.py</text>
+<text x="714" y="64" class="small">무작위 기준선, 학습 재사용 열</text>
+<text x="714" y="82" class="small">bench/run2/summary.md</text>
+<text x="714" y="100" class="small">tools/write_report.py</text>
+<text x="714" y="118" class="small">→ docs/report.md</text>
+
+<path d="M200,75 L238,75" marker-end="url(#a)"/>
+<path d="M430,75 L468,75" marker-end="url(#a)"/>
+<path d="M660,75 L698,75" marker-end="url(#a)"/>
+
+<rect class="b" x="470" y="170" width="190" height="110" rx="8"/>
+<text x="484" y="194">bench/homes/&lt;조합&gt;</text>
+<text x="484" y="214" class="small">AUTORAG_HOME 분리</text>
+<text x="484" y="232" class="small">everything·fsearch 끔</text>
+<text x="484" y="250" class="small">MinSync 400MB 하드링크(_bin)</text>
+<text x="484" y="268" class="small">사용자 ~/.autorag 안 건드림</text>
+<path d="M565,130 L565,168" marker-end="url(#a)"/>
+
+<rect class="b" x="240" y="170" width="190" height="110" rx="8"/>
+<text x="254" y="194">형태 지원 (probe)</text>
+<text x="254" y="214" class="small">F1 .md: 파일 1개 = 결과 1건</text>
+<text x="254" y="232" class="small">F2 .json, F3 .jsonl: 색인 안 됨</text>
+<text x="254" y="250" class="small">F4 .csv: 4KB 청크 = 여러 행</text>
+<text x="254" y="268" class="small">SQLite datasource: 지원 안 됨</text>
+</svg>
+
+<h2>왜 짧은 카드인가: 색인 시간은 본문 길이에 비례하고, 적중률은 떨어지지 않는다 (200문서)</h2>
+<svg viewBox="0 0 900 230" role="img" aria-label="색인 시간과 hit@5">
+<text x="10" y="20" class="small">색인 초 (막대) · hit@5 (오른쪽 숫자)</text>
+<text x="10" y="50">S5short</text><rect class="barhot" x="110" y="38" width="64" height="16"/><text x="182" y="51" class="small">161초</text><text x="820" y="51">0.983</text>
+<text x="10" y="80">S5medium</text><rect class="bar" x="110" y="68" width="120" height="16"/><text x="238" y="81" class="small">300초</text><text x="820" y="81">0.967</text>
+<text x="10" y="110">S5long</text><rect class="bar" x="110" y="98" width="164" height="16"/><text x="282" y="111" class="small">410초</text><text x="820" y="111">0.967</text>
+<text x="10" y="140">S3</text><rect class="bar" x="110" y="128" width="267" height="16"/><text x="385" y="141" class="small">668초</text><text x="820" y="141">0.967</text>
+<text x="10" y="170">S2</text><rect class="bar" x="110" y="158" width="340" height="16"/><text x="458" y="171" class="small">849초</text><text x="820" y="171">0.975</text>
+<text x="10" y="200">S4 (160)</text><rect class="bar" x="110" y="188" width="362" height="16"/><text x="480" y="201" class="small">905초</text><text x="820" y="201">0.650*</text>
+<text x="560" y="222" class="small">* S4의 정답 물체는 회복 때 들린 물체라 불리</text>
+</svg>
+
+<h2>왜 효용 재정렬인가: 유사도 순서로는 복구 성공 카드가 무작위만큼도 안 나온다</h2>
+<svg viewBox="0 0 900 200" role="img" aria-label="복구 카드 비율 비교">
+<text x="10" y="20" class="small">상위 5개 중 복구 성공 카드 비율: 유사도 / 효용 재정렬 / 무작위</text>
+<text x="10" y="55">S7</text>
+<rect class="bar" x="110" y="40" width="272" height="12"/><text x="390" y="51" class="small">유사도 0.54</text>
+<rect class="barok" x="110" y="54" width="497" height="12"/><text x="615" y="65" class="small">효용 0.995</text>
+<rect class="bar" x="110" y="68" width="326" height="6" opacity=".5"/><text x="444" y="76" class="small">무작위 0.65</text>
+<text x="10" y="115">S6</text>
+<rect class="bar" x="110" y="100" width="157" height="12"/><text x="275" y="111" class="small">0.32</text>
+<rect class="barok" x="110" y="114" width="423" height="12"/><text x="541" y="125" class="small">0.85</text>
+<rect class="bar" x="110" y="128" width="131" height="6" opacity=".5"/><text x="249" y="136" class="small">0.26</text>
+<text x="10" y="170">S5short</text>
+<rect class="bar" x="110" y="155" width="79" height="12"/><text x="197" y="166" class="small">0.16</text>
+<rect class="barok" x="110" y="169" width="204" height="12"/><text x="322" y="180" class="small">0.41</text>
+<rect class="bar" x="110" y="183" width="44" height="6" opacity=".5"/><text x="162" y="191" class="small">0.09</text>
+</svg>
+<p>S3처럼 수치(상대 위치 + 그리퍼 폭) 거리로 다시 줄 세우면 hit@5가 0.967 → 0.858로 떨어졌다. 수치는 검색 키가 아니라 DB에서의 필터·검증용이다.</p>
+
+<h2>바뀐 파일</h2>
+<table>
+<tr><th>파일</th><th>역할</th></tr>
+<tr><td><code>tools/lite.py</code></td><td>조합별 AUTORAG_HOME 생성, refresh·retrieve 호출, 크기 측정</td></tr>
+<tr><td><code>tools/make_probe.py</code>, <code>tools/probe_formats.py</code></td><td>가짜 표본 5건으로 형태 지원 확인</td></tr>
+<tr><td><code>tools/build_stores.py</code>, <code>tools/textclean.py</code></td><td>S1~S7 카드 생성(3라벨, 시각 제거), S3 사이드카, 평가 키</td></tr>
+<tr><td><code>tools/bench.py</code>, <code>tools/dblookup.py</code></td><td>색인 시간·지연·적중률·복구적중·층 분포·DB 조회</td></tr>
+<tr><td><code>tools/summarize.py</code>, <code>tools/write_report.py</code>, <code>tools/progress.py</code></td><td>무작위 기준선과 표, 보고서 조립, 색인 진행 확인</td></tr>
+<tr><td><code>docs/report.md</code>, <code>README.md</code>, <code>specs/memory-schema.md</code></td><td>결과·추천·재현 명령, S4~S6·DB 층 반영</td></tr>
+</table>
+</main>
+</body>
+</html>

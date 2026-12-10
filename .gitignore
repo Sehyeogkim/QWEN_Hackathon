@@ -1,0 +1,9 @@
+data/
+stores/
+bench/homes/
+*.npz
+*.mp4
+__pycache__/
+bench/data_snapshot/
+bench/run1_aborted/
+bench/*.log

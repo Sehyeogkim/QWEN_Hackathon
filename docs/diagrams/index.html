@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wemine-autorag-schema 다이어그램</title><style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--line:#e3e2dd;--card:#fff;--accent:#2f6fed;--plan:#8a8a85;--doing:#c47f00;--built:#2f6fed;--verified:#1f8a4c;--dropped:#b54141}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--muted:#9b9a94;--line:#2f2e2b;--card:#1e1e1c;--accent:#6f9bff;--plan:#9b9a94;--doing:#e0a133;--built:#6f9bff;--verified:#4cc07d;--dropped:#e07272}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0 0 24px}a{color:var(--accent)}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--line);padding:1px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}.plan{background:var(--plan)}.doing{background:var(--doing)}.built{background:var(--built)}.verified{background:var(--verified)}.dropped{background:var(--dropped)}
+.bar{height:6px;background:var(--line);border-radius:3px;min-width:80px}.bar i{display:block;height:100%;background:var(--verified);border-radius:3px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+ul{padding-left:20px}li{margin:2px 0;list-style:none;position:relative}li::before{content:"·";position:absolute;left:-14px;color:var(--muted)}
+.box{display:inline-flex;width:15px;height:15px;border:1.5px solid var(--muted);border-radius:4px;margin-right:6px;font-size:11px;align-items:center;justify-content:center;vertical-align:-2px}.box.on{background:var(--verified);border-color:var(--verified);color:#fff}
+.timeline li{padding-left:2px}.timeline time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}.empty{color:var(--muted)}
+</style></head>
+<body><main><h1>wemine-autorag-schema 다이어그램</h1><p class="sub">docs/diagrams에서 자동 생성 · 2026-12-09</p>
+<h2>작업 다이어그램</h2>
+<ul class="timeline"><li><time>2026-12-09</time><a href="2026-12-09-schema-benchmark.html">짧은 카드 + DB + 효용 재정렬</a></li>
+<li><time>2026-12-09</time><a href="2026-12-09-s8-combined-index.html">S8 한 색인: 한국어 질의가 복구 카드로 쏠림</a></li>
+<li><time>2026-12-09</time><a href="2026-12-09-s7-contrast-utility.html">S7: 유사도 상위 5는 무작위와 같고, 기록된 결과로 만든 효용이 eval 복구를 맞힌다</a></li>
+<li><time>2026-12-09</time><a href="2026-12-09-robot-recovery-db.html">실패 읽힘·복구·DB 층</a></li>
+<li><time>2026-12-09</time><a href="2026-12-09-robot-data-extract.html">롤아웃 zip → 실패 사건 JSONL</a></li>
+<li><time>2026-12-09</time><a href="2026-12-09-presentation-deck.html">보고서·논문 정리를 15장 움직이는 슬라이드로 묶었다(docs/deck)</a></li></ul>
+<h2>소급 대기 (BACKLOG)</h2>
+<p class="empty">밀린 항목 없음</p>
+<h2>설명 페이지</h2><ul class="timeline"><li><time>2026-12-09</time><a href="../explainers/2026-12-09-s7-utility-rerank.html">S7을 어떻게 만들었나: 가까운 식당 말고 맛있던 식당</a></li></ul>
+<p><a href="../../specs/index.html">스펙 대시보드 →</a></p>
+</main></body></html>

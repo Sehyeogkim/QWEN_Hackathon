@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로봇 실패·복구 기억 스키마 설명서</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#c9c6bd;--box:#ffffff;--code:#f1efe9;--accent:#b4532a;--ok:#2f6f4f;--db:#3a5f8a}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#ecebe6;--muted:#a3a19a;--line:#4a4842;--box:#22211e;--code:#26251f;--accent:#e08a5f;--ok:#7cc29c;--db:#8fb4e0}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;line-height:1.35} h2{font-size:19px;margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:4px} h3{font-size:16px;margin-top:22px}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--code);padding:1px 4px;border-radius:4px}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.5} pre code{background:none;padding:0}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px} th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0} summary{cursor:pointer;font-weight:600}
+svg{width:100%;height:auto;display:block;margin:16px 0}
+svg text{fill:var(--fg);font:13px system-ui,"Malgun Gothic",sans-serif} svg .s{fill:var(--muted);font-size:11.5px} svg .t{font-weight:700;font-size:14px}
+svg rect.b{fill:var(--box);stroke:var(--line);stroke-width:1.2} svg rect.k{fill:var(--box);stroke:var(--accent);stroke-width:2} svg rect.d{fill:var(--box);stroke:var(--db);stroke-width:2}
+svg path{stroke:var(--muted);stroke-width:1.5;fill:none} svg .lane{fill:none;stroke:var(--line);stroke-dasharray:4 4}
+</style>
+</head>
+<body>
+<main>
+<h1>로봇 실패·복구 기억 스키마 설명서 (팀원용)</h1>
+<p>2026-12-09 · 근거 자료 <a href="report.md">docs/report.md</a> · 스펙 <a href="../specs/memory-schema.md">specs/memory-schema.md</a> · 같은 내용 Markdown <a href="schema-guide.md">docs/schema-guide.md</a></p>
+<h2>한 문단 결론</h2>
+<p>로봇이 겪은 실패와 복구를 <strong>두 층</strong>으로 저장한다. <strong>검색 층</strong>은 AutoRAG lite가 색인하는 짧은 Markdown 카드(.md 파일 1개 = 카드 1개)이고, <strong>DB 층</strong>은 수치·학습용 스텝이 모두 들어 있는 <code>memory.sqlite</code>다. 질문이 오면 카드를 20개 찾고, <strong>효용</strong>(그 카드의 방법이 실제로 복구에 성공했는가) 순서로 다시 줄 세워 상위 5개를 쓰고, 같은 상황의 교훈 카드 1개와 대조 쌍 카드 1~2개를 붙인다. 자세한 수치나 학습용 스텝이 필요하면 카드의 <code>memory_id</code>로 DB에서 바로 꺼낸다. 이 구성(보고서의 S8ko)은 영어·한국어 질문 모두 상위 5개 안에 맞는 실패를 98%·93% 찾았고, 효용 재정렬로 "같은 유형인데 복구에 성공한 카드"를 상위 5개 안에 넣는 비율이 0.48에서 0.70으로 올랐다.</p>
+<p>용어:</p>
+<ul><li><strong>카드</strong>: 기억 한 건을 사람이 읽는 문장으로 쓴 .md 파일. 맨 위 <code>---</code> 사이(머리말)에 id와 라벨, 아래에 본문.</li><li><strong>memory_id</strong>: 카드와 DB 행을 잇는 열쇠. 사건 카드는 <code>event_id</code>(예 <code>C1s07_t08_i08_e00</code>), 복구 카드는 <code>recovery_id</code>(예 <code>C1s07_t08_i08_r00</code>).</li><li><strong>효용(utility)</strong>: 0~1 점수. 기록된 결과로 "이 방법이 이 상황에서 얼마나 잘 복구했나"를 계산한 값. 높을수록 따라 할 만하다.</li><li><strong>hit@5</strong>: 상위 5개 결과 안에 같은 실패 유형 + 같은 물체의 카드가 있는 비율.</li><li><strong>복구적중@5</strong>: 상위 5개 안에 같은 실패 유형이면서 복구에 성공한 카드가 있는 비율.</li></ul>
+<h2>두 층 구조</h2>
+<svg viewBox="0 0 900 470" role="img" aria-label="검색 층과 DB 층, 검색 흐름 한 장 그림">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
+<rect class="lane" x="8" y="8" width="884" height="236" rx="10"/>
+<text x="20" y="30" class="t">검색 층: AutoRAG lite 색인 (.md 카드 1개 = 파일 1개)</text>
+<rect class="b" x="20" y="44" width="200" height="88" rx="8"/>
+<text x="32" y="66">사건 카드</text><text x="32" y="86" class="s">실패 한 번 · memory_id = event_id</text><text x="32" y="104" class="s">상황 영·한 + 3라벨 + 복구 한 줄</text><text x="32" y="122" class="s">효용 = 0.6×복구 + 0.3×최종 성공</text>
+<rect class="b" x="236" y="44" width="200" height="88" rx="8"/>
+<text x="248" y="66">복구 카드</text><text x="248" y="86" class="s">실패 → 복구 시도 · recovery_id</text><text x="248" y="104" class="s">방법, 성공 여부, 결과 (영·한)</text><text x="248" y="122" class="s">효용 = card_utility.utility</text>
+<rect class="b" x="452" y="44" width="200" height="88" rx="8"/>
+<text x="464" y="66">교훈 카드</text><text x="464" y="86" class="s">한 상황의 방법별 성적</text><text x="464" y="104" class="s">"13번 중 2번 회복" + 권고</text><text x="464" y="122" class="s">situation_key로 1개 붙임</text>
+<rect class="b" x="668" y="44" width="210" height="88" rx="8"/>
+<text x="680" y="66">대조 쌍 카드</text><text x="680" y="86" class="s">같은 상황 성공 1 + 실패 1</text><text x="680" y="104" class="s">DO / AVOID / 차이</text><text x="680" y="122" class="s">situation_key로 1~2개 붙임</text>
+<rect class="k" x="20" y="152" width="160" height="76" rx="8"/>
+<text x="32" y="174">① 질문</text><text x="32" y="194" class="s">현재 실패 상황 문장</text><text x="32" y="212" class="s">영어 또는 한국어</text>
+<rect class="k" x="214" y="152" width="170" height="76" rx="8"/>
+<text x="226" y="174">② 상위 20개</text><text x="226" y="194" class="s">하이브리드 검색</text><text x="226" y="212" class="s">MinSync 직접 약 2초</text>
+<rect class="k" x="418" y="152" width="200" height="76" rx="8"/>
+<text x="430" y="174">③ 효용으로 재정렬</text><text x="430" y="194" class="s">복구에 성공한 방법이 위로</text><text x="430" y="212" class="s">동점은 검색 순서 유지</text>
+<rect class="k" x="652" y="152" width="226" height="76" rx="8"/>
+<text x="664" y="174">④ 오케스트레이터에 전달</text><text x="664" y="194" class="s">상위 5 + 교훈 1 + 대조 쌍 1~2</text><text x="664" y="212" class="s">LLM이 복구 계획을 세움</text>
+<path d="M180,190 L212,190" marker-end="url(#a)"/><path d="M384,190 L416,190" marker-end="url(#a)"/><path d="M618,190 L650,190" marker-end="url(#a)"/>
+<rect class="lane" x="8" y="262" width="884" height="200" rx="10"/>
+<text x="20" y="284" class="t">DB 층: memory.sqlite (숫자와 학습용 스텝은 모두 여기)</text>
+<rect class="d" x="20" y="298" width="200" height="70" rx="8"/>
+<text x="32" y="320">rollouts 11,200</text><text x="32" y="340" class="s">에피소드, 최종 성공</text><text x="32" y="356" class="s">final_success</text>
+<rect class="d" x="236" y="298" width="200" height="70" rx="8"/>
+<text x="248" y="320">events 34,256</text><text x="248" y="340" class="s">실패: 유형, 물체, 위치, 그리퍼</text><text x="248" y="356" class="s">→ recovery_id</text>
+<rect class="d" x="452" y="298" width="200" height="70" rx="8"/>
+<text x="464" y="320">recoveries 6,173</text><text x="464" y="340" class="s">방법, 성공, 시간, 설명</text><text x="464" y="356" class="s">+ card_utility, lessons, pairs</text>
+<rect class="d" x="668" y="298" width="210" height="70" rx="8"/>
+<text x="680" y="320">recovery_steps 176만 행</text><text x="680" y="340" class="s">위치·자세·행동 a0~a6·보상</text><text x="680" y="356" class="s">학습 데이터로 바로 사용</text>
+<path d="M220,333 L234,333" marker-end="url(#a)"/><path d="M436,333 L450,333" marker-end="url(#a)"/><path d="M652,333 L666,333" marker-end="url(#a)"/>
+<rect class="k" x="236" y="390" width="642" height="58" rx="8"/>
+<text x="248" y="412">⑤ 필요할 때만: 카드의 memory_id로 조회 (p50 5~28ms)</text>
+<text x="248" y="432" class="s">복구 카드 → recovery_steps 바로 한 번 · 사건 카드 → events 조인 한 번 · 대조 쌍 → 성공·실패 recovery_id 둘</text>
+<path d="M878,212 L887,212 L887,419 L880,419" marker-end="url(#a)"/>
+<text x="20" y="412" class="s">숫자는 DB에,</text><text x="20" y="430" class="s">문장은 카드에.</text>
+</svg>
+
+<div class=tw><table><tr><th>층</th><th>무엇이 들어가나</th><th>어디에</th><th>누가 읽나</th></tr><tr><td>검색 층</td><td>사건 카드, 복구 카드, 교훈 카드, 대조 쌍 카드 (.md)</td><td>AutoRAG lite 색인</td><td>검색 엔진과 LLM 오케스트레이터</td></tr><tr><td>DB 층</td><td>rollouts, events, recoveries, recovery_steps, 효용 테이블</td><td><code>memory.sqlite</code></td><td>코드(필터·검증·학습 데이터 추출)</td></tr></table></div>
+<p>규칙: <strong>숫자는 DB에, 문장은 카드에.</strong> 카드 본문에는 단계 번호나 시각을 넣지 않는다(검색이 숫자에 끌려가지 않게).</p>
+<h2>검색 흐름</h2>
+<ol><li>질문(현재 실패 상황 문장, 영어 또는 한국어)을 AutoRAG에 보내 <strong>상위 20개</strong> 카드를 받는다.</li><li>20개를 <strong>효용</strong> 순서로 다시 줄 세운다. 복구 카드는 머리말의 <code>utility</code> 값, 사건 카드는 <code>0.6 × 복구 성공 + 0.3 × 최종 성공</code>(0, 0.3, 0.6, 0.9 중 하나). 점수가 같으면 원래 검색 순서를 유지한다.</li><li><strong>상위 5개</strong> + 같은 <code>situation_key</code>의 <strong>교훈 카드 1개</strong> + <strong>대조 쌍 카드 1~2개</strong>를 오케스트레이터에 넘긴다.</li><li>수치·학습용 스텝이 필요하면 카드의 <code>memory_id</code>로 <code>memory.sqlite</code>를 조회한다(10ms대).</li></ol>
+<p><code>situation_key</code>는 "태스크|실패 유형|물체|물체 위치 구간"(예 <code>t08|drop|moka_pot_1|below_far</code>)이다. 같은 키의 기록이 8개 미만이면 위치 구간을 뺀 넓은 키(<code>t08|drop|moka_pot_1</code>)를 쓴다. 교훈·대조 쌍 카드는 이 키로 찾는다.</p>
+<h2>카드 종류</h2>
+<div class=tw><table><tr><th>카드</th><th>하나가 뜻하는 것</th><th>memory_id</th><th>머리말 주요 필드</th><th>본문</th></tr><tr><td>사건 카드</td><td>실패 한 번</td><td>event_id</td><td>memory_id, layer: event, task_id</td><td>상황(영·한), 3라벨, 복구 한 줄(영·한)</td></tr><tr><td>복구 카드</td><td>실패 → 복구 시도 한 번</td><td>recovery_id</td><td>situation_key, utility, failure_context, recovery(method, recovered, attempts, seconds_to_recover), labels, evidence</td><td>3라벨, 실패, 복구 방법, 결과 (영·한)</td></tr><tr><td>교훈 카드</td><td>한 상황에서 방법별 성적</td><td>lesson_…</td><td>situation_key, n_attempts, n_recovered, best_method, utility</td><td>방법별 "N번 중 M번 회복", 권고 (영·한)</td></tr><tr><td>대조 쌍 카드</td><td>같은 상황의 성공 1 + 실패 1</td><td>P…</td><td>situation_key, success_recovery_id, failure_recovery_id, utility</td><td>DO(따라 할 것) / AVOID(피할 것) / 차이 (영·한)</td></tr></table></div>
+<p><strong>3라벨</strong>: 모든 사건·복구 카드에 붙는다. ① 최종 결과(성공/실패) ② 중간 실패로 읽히는가(high/medium/low) ③ 실패 후 복구했는가와 방법.</p>
+<h3>사건 카드 예시</h3>
+<pre><code>---
+memory_id: "C1s07_t08_i08_e00"
+layer: "event"
+schema: "S5shortko"
+task_id: 8
+---
+layer: event
+memory_id: C1s07_t08_i08_e00
+gripper opened too early and the moka pot fell 4cm without reaching the goal; moka pot 3cm left, 6cm below of gripper when it fell; phase place; recovered later
+Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: yes.
+Recovery: reapproach (recovered) after dropping it, moved 3cm ahead, 48cm left, 16cm below toward the moka pot, regrasped and lifted the moka pot, recovered in 6.8s
+그리퍼가 너무 일찍 열려 모카포트가 목표에 닿지 못하고 4cm 떨어짐; 떨어질 때 모카포트는 그리퍼 기준 왼쪽으로 3cm 아래로 6cm; 단계 투입; 이후 회복함
+복구: reapproach (성공) 떨어뜨린 뒤, 모카포트 쪽으로 앞으로 3cm 왼쪽으로 48cm 아래로 16cm 다가감, 모카포트를 다시 잡아 들어 올림, 6.8초 만에 회복</code></pre>
+<h3>복구 카드 예시 (머리말 일부 생략)</h3>
+<pre><code>---
+memory_id: "C1s07_t08_i08_r00"
+layer: "recovery"
+situation_key: "t08|drop|moka_pot_1"
+utility: 0.4671
+event_id: "C1s07_t08_i08_e00"
+task_language: "put both moka pots on the stove"
+failure_context: {"failure_type": "drop", "target_object": "moka_pot_1", "phase": "place", ...}
+recovery: {"method": "reapproach", "attempts": 2, "recovered": true, "seconds_to_recover": 6.85, ...}
+labels: {"final_outcome": "failure", "mid_failure_readable": "medium", "recovered": true, "recovery_how": "reapproach"}
+---
+layer: recovery
+Final outcome: failure. Readable as mid-task failure: medium. Recovered after failure: yes.
+최종 결과: 실패. 중간 실패로 읽힘: medium. 실패 후 복구: 함.
+Failure: gripper opened too early and the moka pot fell 4cm without reaching the goal; ...
+How it recovered: reapproach: after dropping it, moved 3cm ahead, 48cm left, 16cm below toward the moka pot, regrasped and lifted the moka pot, recovered in 6.8s.
+Result: recovered in 6.85s.
+
+실패: 그리퍼가 너무 일찍 열려 모카포트가 목표에 닿지 못하고 4cm 떨어짐; ...
+복구 방법: reapproach: 떨어뜨린 뒤, 모카포트 쪽으로 ... 다시 잡아 들어 올림, 6.8초 만에 회복.
+결과: 6.85초 만에 복구.</code></pre>
+<h3>교훈 카드 예시</h3>
+<pre><code>---
+memory_id: "lesson_…"
+layer: "lesson"
+situation_key: "t02|drop|moka_pot_1"
+best_method: "retreat_and_retry"
+---
+layer: lesson
+Lesson for task 02, drop on moka_pot_1: retreat_and_retry recovered 2/13, finished task 2/13. Advice: prefer retreat_and_retry (utility 0.16).
+
+교훈(태스크 2, moka_pot_1 놓침): 위로 물러났다가 재시도 13번 중 2번 회복, 그중 2번 최종 성공. 권고: 위로 물러났다가 재시도 우선(효용 0.16).</code></pre>
+<h3>대조 쌍 카드 예시</h3>
+<pre><code>---
+memory_id: "P00444"
+layer: "pair"
+situation_key: "t08|drop|moka_pot_1|below_far"
+success_recovery_id: "C1s15_t08_i32_r01"
+failure_recovery_id: "C1s03_t08_i22_r00"
+utility: 0.5604
+---
+layer: pair
+Situation: task 08, drop on moka_pot_1, object below of gripper (far). DO: after dropping it, moved 6cm behind, 3cm left, 14cm below toward the moka pot, regrasped and lifted the moka pot, recovered in 3.0s. AVOID: after dropping it, closed again but missed, ... not recovered before the episode ended. Difference: both tried reapproach; success re-closed 7.5cm from the object, failure 2 tries without lifting.
+
+상황: 태스크 8, moka_pot_1 놓침, 물체가 그리퍼 아래 8cm 넘게. 따라 할 것: ... 3.0초 만에 회복. 피할 것: ... 에피소드가 끝날 때까지 회복 못 함. 차이: ...</code></pre>
+<h2>memory.sqlite</h2>
+<div class=tw><table><tr><th>테이블</th><th>행 수</th><th>키</th><th>담긴 것</th></tr><tr><td>rollouts</td><td>11,200</td><td>rollout_id</td><td>에피소드 한 번: 태스크, 조건, 최종 성공(final_success), 복구 횟수</td></tr><tr><td>events</td><td>34,256</td><td>event_id (→ rollout_id, recovery_id)</td><td>실패 한 번: 유형, 물체, 단계, 그리퍼 폭, 물체 상대 위치(rel_x/y/z), 접촉</td></tr><tr><td>recoveries</td><td>6,173</td><td>recovery_id (→ event_id, rollout_id)</td><td>복구 시도: 방법(method), 성공(recovered), 시도 수, 걸린 시간, 행동 설명(영·한)</td></tr><tr><td>recovery_steps</td><td>1,762,006</td><td>(recovery_id, step)</td><td>학습용 스텝: 팔 끝 위치·자세, 그리퍼, 물체 위치, 행동 a0~a6, 보상, 성공</td></tr><tr><td>card_utility</td><td>4,758</td><td>recovery_id</td><td>복구 카드의 효용(utility)과 situation_key</td></tr><tr><td>situations / situation_methods</td><td>419 / 1,033</td><td>(level, situation_key[, method])</td><td>상황별·방법별 복구율, 최종 성공률, 효용</td></tr><tr><td>lessons</td><td>210</td><td>lesson_id</td><td>교훈 카드 원본</td></tr><tr><td>contrast_pairs</td><td>840</td><td>pair_id</td><td>대조 쌍 카드 원본</td></tr></table></div>
+<p><code>split</code> 열: <code>memory</code>는 기억으로 쓰는 쪽, <code>eval</code>은 평가용. 서비스에는 <code>memory</code>만 카드로 만든다.</p>
+<h3>카드 → 학습용 스텝 조회 예시</h3>
+<pre><code>-- 복구 카드(memory_id = recovery_id): 한 번에
+SELECT step, eef_x, eef_y, eef_z, grip_q0, grip_q1, a0, a1, a2, a3, a4, a5, a6, reward
+FROM recovery_steps
+WHERE recovery_id = 'C1s07_t08_i08_r00' AND in_recovery = 1
+ORDER BY step;
+
+-- 사건 카드(memory_id = event_id): 조인 한 번
+SELECT s.*
+FROM events e JOIN recovery_steps s ON s.recovery_id = e.recovery_id
+WHERE e.event_id = 'C1s07_t08_i08_e00'
+ORDER BY s.step;
+
+-- 대조 쌍: 성공(DO)과 실패(AVOID) 구간을 나란히
+SELECT p.pair_id, s.recovery_id, s.step, s.a0, s.a1, s.a2, s.a3, s.a4, s.a5, s.a6
+FROM contrast_pairs p
+JOIN recovery_steps s ON s.recovery_id IN (p.success_recovery_id, p.failure_recovery_id)
+WHERE p.pair_id = 'P00444'
+ORDER BY s.recovery_id, s.step;
+
+-- 효용 재정렬용 점수
+SELECT recovery_id, utility FROM card_utility WHERE recovery_id IN ('…', '…');</code></pre>
+<p>Python에서는 읽기 전용으로 연다: <code>sqlite3.connect("file:memory.sqlite?mode=ro", uri=True)</code>.</p>
+<h2>AutoRAG lite로 색인·검색하기</h2>
+<pre><code>export AUTORAG_HOME=&lt;우리 전용 폴더&gt;
+export AUTORAG_NO_UPDATE_CHECK=1
+autorag lite init --search-paths &lt;카드 폴더&gt; --workspace "$AUTORAG_HOME/ws" --force
+autorag lite refresh --full
+autorag lite retrieve --top-k 20 --json "gripper opened too early and the moka pot fell"</code></pre>
+<ul><li><code>AUTORAG_HOME</code>을 꼭 따로 잡는다. 안 잡으면 개인 <code>~/.autorag</code> 색인과 섞인다.</li><li><code>init</code> 뒤 <code>$AUTORAG_HOME/config.json</code>에서 <code>"everything": false</code>, <code>"fsearch": false</code>로 두면 PC 전체 파일 검색이 끼어들지 않는다.</li><li><strong>속도</strong>: CLI <code>retrieve</code>는 매번 프로그램을 띄우느라 질문당 약 7초다. 서비스에서는 상주 프로세스(MCP·서버 모드)로 부르거나, 같은 색인을 MinSync로 직접 부른다(약 2초):</li></ul>
+<pre><code>cd "$AUTORAG_HOME/ws/.autorag/minsync"
+../bin/minsync.exe query --format json --mode hybrid -k 20 "질문 문장"</code></pre>
+<ul><li><strong>색인 시간</strong>: 이 노트북 CPU 기준 카드 525개에 약 25분(분당 20~25개). 메모리 전체를 넣으면 몇 시간이다. 당일에는 <strong>미리 색인한 <code>AUTORAG_HOME</code> 폴더를 통째로 가져가거나</strong>, 복구 카드(4,758개)만 먼저 색인한다.</li><li>Git Bash에서는 MinSync 자동 설치가 실패할 수 있다. README "준비" 절 참고.</li></ul>
+<h2>하지 말 것</h2>
+<ul><li><strong>JSON·JSONL로 카드 만들기</strong>: lite가 아예 색인하지 않는다(0개).</li><li><strong>CSV로 카드 만들기</strong>: 4KB 덩어리 단위로 잘려 결과 1건에 카드 여러 개가 섞인다.</li><li><strong>롤아웃(에피소드 전체) 카드를 같은 색인에 섞기</strong>: 긴 카드가 상위 5개를 차지한다(상황 질문 상위 5개의 67%). 최종 성공 여부는 DB <code>rollouts.final_success</code>로 본다.</li><li><strong>수치 거리로 다시 줄 세우기</strong>: 물체 상대 위치 + 그리퍼 폭 거리로 재정렬하면 hit@5가 0.967에서 0.858로 떨어졌다. 수치는 DB에서 필터·검증용으로만.</li><li><strong>사건 카드를 영어로만 쓰기</strong>: 복구 카드에는 한국어가 있어서, 한국어 질문이 복구 카드로만 쏠렸다(hit@5 한국어 0.633). 사건 카드에 한국어 한 줄을 넣으니 0.933.</li></ul>
+<h2>왜 이렇게 정했나 (숫자 네 개)</h2>
+<ol><li><strong>짧은 카드가 가장 싸고 정확했다</strong>: 200개 기준 색인 161초, hit@5 0.983. 긴 카드는 410~849초에 0.967~0.975.</li><li><strong>유사도만으로는 복구 방법을 못 찾는다</strong>: 복구 카드만 넣은 색인에서 유사도 상위 5개의 복구 성공 카드 비율 0.54는 무작위 5개(0.65)보다 낮았다. 효용으로 재정렬하면 0.995.</li><li><strong>최종형(S8ko) 한 색인</strong>: hit@5 영어 0.983 / 한국어 0.933, 복구적중@5 유사도 0.475 → 효용 0.70(무작위 0.275).</li><li><strong>DB 조회는 거의 공짜</strong>: 상위 5개 카드의 상세 + 학습용 스텝 조회 p50 5~28ms.</li></ol>
+<h2>한계</h2>
+<ul><li><strong>효용은 오프라인 근사다.</strong> 기록된 결과로 계산한 점수라, "효용 재정렬 후 복구 카드가 많이 나온다"는 수치는 부분적으로 정의상 당연하다. 독립 근거는 평가용 데이터에서 효용이 복구 성공을 맞힌 정도(AUC 0.836, 실패 유형만 쓰면 0.625) 하나다.</li><li><strong>이 카드를 주면 로봇이 실제로 더 잘 복구하는가(닫힌 루프 효용)는 아직 모른다.</strong> 해커톤 당일 같은 초기 상태로 (a) 유사도 상위 5 (b) 효용 재정렬 상위 5 (c) 무작위 5를 주고 복구 성공률을 비교하는 것이 측정 항목이다.</li><li>측정은 실패 유형별 40건 표본(525개 카드)으로 했다. 전체 규모 색인은 재지 않았다.</li><li>사건 색인과 복구 색인을 나눠 따로 질의하는 구성은 재지 않았다.</li></ul>
+<details><summary>질문: 로봇쪽 스키마 잡은 거, 팀원이 이해하고 알 수 있게 정리해 줄 수 있나?</summary>
+<p>이 문서다. 결론은 "짧은 .md 카드로 검색하고, 효용으로 다시 줄 세우고, 자세한 건 memory_id로 memory.sqlite에서 꺼낸다"이다. 벤치 과정과 모든 숫자는 docs/report.md에 있다.</p>
+</details>
+<details><summary>질문: 우리가 스키마 한 거, VLA 학습 말고 오케스트레이터 쪽에 쓰이기 더 좋은 데이터지?</summary>
+<p>맞다. 검색 층(짧은 카드, 교훈, 대조 쌍, 효용 점수)은 오케스트레이터가 읽고 고르라고 만든 것이다. 카드는 문장이라 LLM·VLM은 바로 쓰지만, SmolVLA는 태스크 문장으로만 조건이 걸려 있어 카드를 넣어도 행동이 바뀐다는 보장이 없다. 잰 지표(hit@5, 복구적중@5)도 "알맞은 경험을 찾아 주는가"라 오케스트레이터용 지표다. RoboHarness도 같은 쓰임이다(기억 → 오케스트레이터 → 도구, 정책은 고정).</p>
+<p>단서 둘. (1) DB 층의 recovery_steps(스텝별 자세·그리퍼·물체·7차원 행동, 복구 구간 앞뒤 20스텝)는 정책 학습 재료로도 쓸 수 있다. 다만 같은 SmolVLA가 우연히 회복한 기록이라 회복 성공이 1,158건(6,173건 중 약 19%)뿐이고 전문가 시연이 아니어서, VLA 재학습용으로는 양과 질이 약하다. (2) 오케스트레이터용으로도 빈칸이 있다. 기록에는 "정책이 스스로 한 복구"만 있고 "오케스트레이터가 개입해서 생긴 결과"(planning_code, vla_prompt 칸)는 아직 비어 있다. 그래서 오케스트레이터가 고른 방법을 실제 동작으로 바꿔 줄 실행기가 필요하고, 그 효과는 닫힌 루프 실험(docs/closed-loop-plan.md)으로 재야 한다.</p>
+</details>
+<details><summary>질문: autoRAG는 어떻게 돌려? Qwen으로만 돌아가나?</summary>
+<p>아니다. 우리가 쓴 것은 모델 없이 도는 autorag lite다(v2.16.4, 모델 키 없음). 순서는 autorag lite init --search-paths 카드폴더 → autorag lite refresh --full(색인) → autorag lite retrieve --top-k 20 --json "질의"(검색)다. 임베딩은 AutoRAG가 내려받는 MinSync(embeddinggemma 밀집 + KURE-Sparse 희소 + BM25)가 이 노트북 CPU에서 직접 돌린다. 측정 때는 AUTORAG_HOME을 조합마다 따로 두고 config에 everything:false, fsearch:false를 넣었다(tools/lite.py).</p>
+<p>Qwen은 AutoRAG 안이 아니라 그 바깥, 오케스트레이터 자리다. AutoRAG가 카드를 찾아 주면 Qwen(해커톤 당일 API 키 배포)이 읽고 복구 방법을 고른다. 모델이 필요한 것은 lite가 아닌 autorag search(답을 정리해 주는 모드)뿐이고, --model-provider·--model-id로 모델을 바꾸게 되어 있다. 어떤 제공자가 되는지와 Qwen 연결은 직접 확인하지 않았다.</p>
+</details>
+<details><summary>질문: 클로드나 GPT로는 안 돌아가나?</summary>
+<p>돌아간다. 모델이 필요한 autorag search 쪽 목록(autorag models list)에 1,706개가 있고 anthropic(Claude 18개), openai(GPT 41개), qwen-token-plan, openrouter, amazon-bedrock 등이 들어 있다. --model-provider anthropic --model-id claude-sonnet-5-5 식으로 고른다. 이 PC에는 연결된 키가 없어(models list --available = 0개) 실제로 돌려 보지는 않았다.</p>
+<p>우리 구조에서는 상관이 적다. 검색(lite)은 모델 없이 돌고, 찾은 카드를 읽는 오케스트레이터 자리는 AutoRAG 밖이라 Qwen·Claude·GPT 아무거나 넣을 수 있다. 해커톤 규칙상 "Build with Qwen"이라 발표용 실행은 Qwen이 안전하다.</p>
+</details>
+</main>
+</body>
+</html>

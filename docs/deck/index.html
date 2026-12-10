@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로봇 실패·복구 기억 스키마</title>
+<meta name="description" content="WEMINE 해커톤 로봇 기억 스키마: 논문 근거, S1~S8ko 측정, 최종 구조, 한계와 닫힌 루프 계획">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body data-handle="WEMINE · robot_schema">
+<main class="deck">
+
+<section class="slide statement">
+  <h1 class="in">recovery memory</h1>
+  <p class="sub in">로봇이 실패에서 다시 일어난 기록을 찾는 법</p>
+  <p class="cap in">WEMINE 해커톤 · 기억 스키마 여러 개를 AutoRAG lite로 재서 고름 · 2026-12-09</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">롤아웃 11,200개 속 복구 6,173건</h2>
+  <figure class="chart" data-kind="bars" data-color="blue" data-values="11200,34256,6173" data-labels="롤아웃,실패 사건,복구 기록" data-total="LIBERO-Long 10개 태스크 · SmolVLA · 조건 32개"></figure>
+  <p class="note in">버려지던 실패 롤아웃을 다시 읽어 사건과 복구를 자동으로 뽑았다</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">논문 셋이 준 원칙 세 가지</h2>
+  <div class="body">
+    <div class="cards" style="--n:3">
+      <div class="box orange fill in"><b>Similar Is Not Useful</b>비슷함 ≠ 쓸모<small>→ 효용으로 다시 줄 세우기</small></div>
+      <div class="box green fill in"><b>RoboHarness</b>성공과 실패를 짝으로<small>→ 대조 쌍 · 교훈 카드</small></div>
+      <div class="box blue fill in"><b>Memory Just a Clock?</b>시간 말고 사건으로<small>→ 시각 · 스텝 번호 뺌</small></div>
+    </div>
+  </div>
+  <p class="note in">RoboHarness: IROS 2026 채택 · 고정 VLA + 성공·실패 이중 기억 RAG + 오프라인 기억 정제 · 번역은 연구 서재 로봇 탭 3번</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">비슷한 시연은 무작위와 같았다</h2>
+  <figure class="chart" data-kind="bars" data-color="orange" data-values="55.5,55.7,66.4" data-labels="무작위 5개,유사도 상위 5개,효용 상위 5개" data-total="성공률 % · LIBERO · π0-FAST (논문 표 1)"></figure>
+  <p class="note in">Similar Is Not Useful 표 1 · 효용 − 유사도 +10.8%p (p = 3.2×10⁻⁶)</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">우리가 한 일: 다섯 단계</h2>
+  <div class="body" style="gap:16px">
+    <div class="box blue in" style="min-width:0;width:250px;padding:22px 14px">롤아웃<small>zip 11,200개</small></div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box blue in" style="min-width:0;width:250px;padding:22px 14px">사건 추출<small>memory.sqlite</small></div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box green in" style="min-width:0;width:250px;padding:22px 14px">카드 후보<small>S1 ~ S8ko</small></div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box green in" style="min-width:0;width:250px;padding:22px 14px">색인<small>AutoRAG lite</small></div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box violet in" style="min-width:0;width:250px;padding:22px 14px">채점<small>eval 질의 220개</small></div>
+  </div>
+  <p class="note in">기억은 memory 분할, 질의는 겹치지 않는 eval 분할에서 · 상황 120(영·한) · 복구 60 · 결과 40 · 모델 키 없이 로컬에서</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">카드 후보 여러 가지를 같은 표본으로</h2>
+  <div class="body" style="gap:40px;align-items:stretch">
+    <div class="group in" style="flex-direction:column;width:480px"><span class="label">사건으로 끊기</span>
+      <div class="box blue">S2 사건 카드</div><div class="box blue">S3 문장 + 수치 따로</div><div class="box blue">S5 짧은 · 중간 · 긴</div>
+    </div>
+    <div class="group in" style="flex-direction:column;width:480px"><span class="label">복구로 묶기</span>
+      <div class="box green">S4 실패 → 복구 쌍</div><div class="box green">S7 대조 쌍 · 교훈</div>
+    </div>
+    <div class="group in" style="flex-direction:column;width:480px"><span class="label">한데 섞기</span>
+      <div class="box violet">S1 롤아웃 통째</div><div class="box violet">S6 세 층 섞기</div><div class="box violet">S8 · S8ko 사건 + S7</div>
+    </div>
+  </div>
+  <p class="note in" style="margin-top:36px">공통 바탕 = 실패 유형별 40건(사건 200건) · 후보마다 160~553문서</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">AutoRAG lite는 .md만 한 건씩 찾는다</h2>
+  <div class="body">
+    <div class="cards" style="--n:3">
+      <div class="box green fill in"><b>.md</b>파일 하나 = 결과 하나</div>
+      <div class="box red fill in"><b>.json · .jsonl</b>아예 색인 안 됨</div>
+      <div class="box orange fill in"><b>.csv</b>4KB 덩어리로 섞임</div>
+    </div>
+  </div>
+  <p class="note in">가짜 표본 5건을 형식마다 따로 색인해 확인 · 결과 한 건이 카드 한 장이어야 memory_id로 DB를 찾아갈 수 있다</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">짧은 카드가 색인 4~5배 빠르다</h2>
+  <figure class="chart" data-kind="bars" data-color="green" data-values="161,300,410,668,849,927" data-labels="S5 짧은,S5 중간,S5 긴,S3 문장,S2 사건,S1 롤아웃" data-total="색인 시간(초) · 약 200문서"></figure>
+  <p class="note in">정확도(hit@5)는 0.967~0.983으로 거의 같다 · 짧아도 덜 찾지 않는다</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">효용 순으로 세우니 0.475 → 0.70</h2>
+  <figure class="chart" data-kind="bars" data-color="blue" data-values="0.275,0.475,0.7" data-labels="무작위 5개,유사도 상위 5개,효용 재정렬 상위 5개" data-total="복구적중@5 · S8ko · 상황 질의 120개"></figure>
+  <p class="note in">같은 실패 유형의 복구 성공 카드가 상위 5개에 드는 비율</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">한국어 한 줄로 0.633 → 0.933</h2>
+  <figure class="chart" data-kind="bars" data-color="violet" data-values="0.983,0.633,0.983,0.933" data-labels="S8 영어,S8 한국어,S8ko 영어,S8ko 한국어"></figure>
+  <p class="note in">hit@5 · 영어뿐인 사건 카드 탓에 한국어 질의가 S7 카드로 쏠렸다</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">최종형 S8ko: 찾는 층과 꺼내는 층</h2>
+  <div class="body" style="flex-direction:column;gap:56px">
+    <div class="row" style="gap:12px">
+      <div class="box in" style="min-width:0;width:130px;padding:22px 14px">질의</div>
+      <svg width="56" height="40" viewBox="0 0 56 40"><path class="draw" d="M4 20H50M38 8L50 20L38 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+      <div class="box blue in" style="min-width:0;width:250px;padding:22px 14px">AutoRAG 상위 20</div>
+      <svg width="56" height="40" viewBox="0 0 56 40"><path class="draw" d="M4 20H50M38 8L50 20L38 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+      <div class="box blue in" style="min-width:0;width:250px;padding:22px 14px">효용으로 재정렬</div>
+      <svg width="56" height="40" viewBox="0 0 56 40"><path class="draw" d="M4 20H50M38 8L50 20L38 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+      <div class="box blue in" style="min-width:0;width:330px;padding:22px 14px">상위 5<br>+ 교훈 + 대조 쌍</div>
+      <svg width="56" height="40" viewBox="0 0 56 40"><path class="draw" d="M4 20H50M38 8L50 20L38 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+      <div class="box green in" style="min-width:0;width:230px;padding:22px 14px">DB 조회<small>5~25ms</small></div>
+    </div>
+    <div class="cards in" style="--n:2;width:1500px">
+      <div class="box blue fill"><b>찾는 층</b>.md 짧은 카드 · 영어 + 한국어<small>사건 카드 + S7 복구 · 교훈 · 대조 쌍</small></div>
+      <div class="box green fill"><b>꺼내는 층</b>memory.sqlite<small>수치 · 최종 결과 · 학습용 스텝은 여기만</small></div>
+    </div>
+  </div>
+  <p class="note in">효용 = 0.6 × 복구율 + 0.3 × 최종 성공 + 0.1 × 회복 속도 (기록으로 미리 계산)</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">카드 한 장: 놓친 모카포트를 다시 잡다</h2>
+  <div class="body">
+    <div class="cards" style="--n:4">
+      <div class="box blue fill in"><b>상황</b>그리퍼가 일찍 열려 모카포트를 놓침</div>
+      <div class="box gray fill in"><b>세 라벨</b>최종 실패 · 중간 실패 · 복구함</div>
+      <div class="box green fill in"><b>복구 한 줄</b>다시 다가가 잡음, 6.8초</div>
+      <div class="box in"><b>memory_id</b>C1s07_t08_i08_e00<small>→ DB에서 상세 · 스텝</small></div>
+    </div>
+  </div>
+  <p class="note in">카드 한 장 = .md 파일 하나 · 태스크 8 "두 모카포트를 스토브에" · 수치와 스텝 번호는 카드에 넣지 않는다</p>
+</section>
+
+<section class="slide statement">
+  <p class="quote in">찾아 주는 것과 <em>살려 주는 것</em>은<br>아직 다른 이야기</p>
+  <p class="cap in">효용 재정렬 점수는 기록된 복구 값으로 줄 세우고 같은 값으로 채점했다(자기참조)<br>독립 근거는 하나: 처음 보는 eval 복구 성공을 AUC 0.836으로 맞힘(유형 비율만 0.625)</p>
+</section>
+
+<section class="slide">
+  <h2 class="in">다음: 실패 순간부터 다시 돌리기</h2>
+  <div class="body" style="gap:28px">
+    <div class="box orange in" style="min-width:0;width:300px">실패 순간 상태 복원<small>steps.npz의 sim_state</small></div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="stack in" style="gap:22px">
+      <div class="box gray" style="min-width:0;width:320px">카드 없음</div>
+      <div class="box blue" style="min-width:0;width:320px">유사도 상위 5</div>
+      <div class="box blue fill" style="min-width:0;width:320px">효용 상위 5</div>
+    </div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box orange in" style="min-width:0;width:300px">복구 동작 → SmolVLA 이어서</div>
+    <svg width="64" height="40" viewBox="0 0 64 40"><path class="draw" d="M4 20H58M46 8L58 20L46 32" stroke="#1e1e1e" stroke-width="2.5" fill="none"/></svg>
+    <div class="box in" style="min-width:0;width:260px;border-width:4px">성공률 짝 비교<small>McNemar</small></div>
+  </div>
+  <p class="note in">팀 브랜치 claude/ai-native-loop의 libero_failure_states.py가 뼈대 · 300상태 × 3팔 × 2반복 ≈ Mac mini 5시간 · 실행은 승인 후</p>
+</section>
+
+<section class="slide statement">
+  <h1 class="in" style="font-size:104px">claude/robot-memory-schema</h1>
+  <p class="sub in">팀원은 schema-guide.html부터</p>
+  <p class="cap in">Sehyeogkim/WEMINE · memory-schema/ 폴더 · 원본 롤아웃과 memory.sqlite는 빠짐</p>
+</section>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

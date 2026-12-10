@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S7을 어떻게 만들었나: 가까운 식당 말고 맛있던 식당</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1d1d1b;--mut:#66655f;--card:#fff;--line:#cfccc2;--a:#2f6fb0;--b:#2f8a57;--c:#c0502a;--d:#7a4fb0;--y:#b88a12}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#ececea;--mut:#a3a39e;--card:#222226;--line:#46464b;--a:#6aa6e6;--b:#5cc48a;--c:#ee8a62;--d:#b48ae6;--y:#e0b84a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+.prog{color:var(--mut);font-size:14px}
+.bar{height:5px;background:var(--line);border-radius:3px;margin:10px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);transition:width .4s}
+section{display:none}
+section.on{display:block}
+h2{font-size:19px;margin:6px 0 4px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut);margin-bottom:4px}
+.tag.real{border-color:var(--a);color:var(--a)}
+svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+svg text{fill:var(--fg);font:14px system-ui,"Malgun Gothic",sans-serif}
+svg .s{font-size:12px;fill:var(--mut)}
+svg .big{font-size:22px;font-weight:600}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.say{background:var(--card);border-left:4px solid var(--a);padding:8px 12px;border-radius:6px;margin:8px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-size:13px;line-height:1.45;margin:8px 0}
+nav{display:flex;gap:10px;justify-content:center;margin-top:16px}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+.f{opacity:0;animation:f .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes f{to{opacity:1}}
+.gx{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:gx .9s ease forwards;animation-delay:var(--d,0s)}
+@keyframes gx{to{transform:scaleX(1)}}
+.mv{animation:mv 1s ease forwards;animation-delay:var(--d,0s)}
+@keyframes mv{from{transform:translate(var(--fx,0),var(--fy,0));opacity:0}to{transform:translate(0,0);opacity:1}}
+.pulse{animation:p 1.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes p{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.f,.gx,.mv{animation:none;opacity:1;transform:none}.pulse{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>S7을 어떻게 만들었나</h1><span class="prog" id="prog"></span></header>
+<div class="bar"><i id="barfill"></i></div>
+
+<section>
+<span class="tag">비유</span>
+<h2>1. 질문: 로봇이 실패했을 때, 과거 기억 카드 중 무엇을 보여 줄까?</h2>
+<svg viewBox="0 0 960 300">
+<rect class="box f" x="30" y="90" width="170" height="110" rx="12"/>
+<text class="f" x="62" y="135" style="--d:.1s">🤖 로봇</text>
+<text class="s f" x="50" y="165" style="--d:.2s">"캔을 잡았는데</text><text class="s f" x="50" y="183" style="--d:.2s">안 들렸어"</text>
+<path class="f" d="M210,145H330" stroke="var(--c)" stroke-width="2.5" marker-end="url(#a1)" style="--d:.5s"/>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--c)"/></marker></defs>
+<rect class="box f" x="340" y="40" width="300" height="220" rx="12" style="--d:.7s"/>
+<text class="f" x="360" y="70" style="--d:.8s">📚 기억 창고: 복구 기록 6,173장</text>
+<g class="f" style="--d:1s">
+<rect x="365" y="90" width="50" height="66" rx="5" fill="var(--b)" opacity=".75"/><rect x="425" y="90" width="50" height="66" rx="5" fill="var(--c)" opacity=".75"/><rect x="485" y="90" width="50" height="66" rx="5" fill="var(--c)" opacity=".75"/><rect x="545" y="90" width="50" height="66" rx="5" fill="var(--b)" opacity=".75"/>
+<rect x="365" y="170" width="50" height="66" rx="5" fill="var(--c)" opacity=".75"/><rect x="425" y="170" width="50" height="66" rx="5" fill="var(--c)" opacity=".75"/><rect x="485" y="170" width="50" height="66" rx="5" fill="var(--b)" opacity=".75"/><rect x="545" y="170" width="50" height="66" rx="5" fill="var(--c)" opacity=".75"/>
+</g>
+<text class="f" x="680" y="120" style="--d:1.4s;fill:var(--b)">■ 초록: 그때 복구 성공</text>
+<text class="f" x="680" y="150" style="--d:1.5s;fill:var(--c)">■ 주황: 그때 복구 실패</text>
+<text class="big f" x="680" y="210" style="--d:1.9s">5장만 고른다면?</text>
+</svg>
+<div class="say">오케스트레이터(Qwen)가 한 번에 읽을 수 있는 카드는 몇 장 안 됩니다. 그래서 <b>"어떤 5장을 보여 주느냐"</b>가 핵심 질문입니다.</div>
+</section>
+
+<section>
+<span class="tag">비유</span>
+<h2>2. 저녁 먹을 식당 고르기: 가까운 집 vs 맛있던 집</h2>
+<svg viewBox="0 0 960 320">
+<text x="40" y="40">📍 내 위치</text>
+<circle cx="80" cy="170" r="12" fill="var(--a)" class="pulse"/>
+<g class="f" style="--d:.3s">
+<circle cx="170" cy="140" r="10" fill="var(--mut)"/><text class="s" x="185" y="135">가까움 · 별 2.1</text>
+<circle cx="160" cy="210" r="10" fill="var(--mut)"/><text class="s" x="175" y="230">가까움 · 별 2.4</text>
+<circle cx="210" cy="180" r="10" fill="var(--mut)"/><text class="s" x="225" y="185">가까움 · 별 2.0</text>
+</g>
+<g class="f" style="--d:.9s">
+<circle cx="420" cy="90" r="12" fill="var(--b)"/><text class="s" x="438" y="95">조금 멂 · 재방문 80%</text>
+<circle cx="460" cy="250" r="12" fill="var(--b)"/><text class="s" x="478" y="255">조금 멂 · 재방문 75%</text>
+</g>
+<rect class="box f" x="620" y="60" width="310" height="200" rx="12" style="--d:1.4s"/>
+<text class="f" x="640" y="95" style="--d:1.5s">유사도로 고르기 = 지도에서 가까운 순</text>
+<text class="f" x="640" y="130" style="--d:1.7s;fill:var(--b)">효용으로 고르기 = 실제로 먹어 본</text>
+<text class="f" x="640" y="152" style="--d:1.7s;fill:var(--b)">사람들이 만족한 순</text>
+<text class="s f" x="640" y="200" style="--d:2s">가깝다 ≠ 맛있다</text>
+<text class="s f" x="640" y="222" style="--d:2.1s">비슷하다 ≠ 도움 된다</text>
+</svg>
+<div class="say">로봇 기억도 같습니다. 지금 상황과 <b>비슷해 보이는</b> 카드가 꼭 <b>도움 되는</b> 카드는 아닙니다. 이 생각을 두 논문에서 가져왔습니다.</div>
+</section>
+
+<section>
+<span class="tag real">논문 1 · RoboHarness</span>
+<h2>3. 성공 서랍과 실패 서랍을 같이 연다 → "대조 쌍"</h2>
+<svg viewBox="0 0 960 300">
+<rect class="box" x="40" y="50" width="220" height="90" rx="10" style="stroke:var(--b)"/><text x="60" y="85">M_succ 성공 서랍</text><text class="s" x="60" y="110">"이렇게 하니 됐다"</text>
+<rect class="box" x="40" y="170" width="220" height="90" rx="10" style="stroke:var(--c)"/><text x="60" y="205">M_fail 실패 서랍</text><text class="s" x="60" y="230">"이렇게 하니 망했다"</text>
+<g class="mv" style="--fx:-200px;--d:.4s"><rect x="360" y="70" width="150" height="60" rx="8" fill="var(--b)" opacity=".85"/><text x="378" y="106" style="fill:#fff">따라 할 것</text></g>
+<g class="mv" style="--fx:-200px;--fy:0;--d:.8s"><rect x="360" y="170" width="150" height="60" rx="8" fill="var(--c)" opacity=".85"/><text x="378" y="206" style="fill:#fff">피할 것</text></g>
+<path class="f" d="M520,150H620" stroke="var(--mut)" stroke-width="2" style="--d:1.3s"/>
+<rect class="box f" x="630" y="80" width="290" height="140" rx="10" style="--d:1.5s"/>
+<text class="f" x="650" y="115" style="--d:1.6s">Qwen3-VL이 둘을 비교</text>
+<text class="s f" x="650" y="145" style="--d:1.8s">기억 없음: 7.40턴</text>
+<text class="s f" x="650" y="167" style="--d:1.9s">성공만: 1.47턴</text>
+<text class="f" x="650" y="195" style="--d:2.1s;fill:var(--b)">성공+실패: 1.07턴 (p.7)</text>
+</svg>
+<div class="say">성공 사례만 보여 주면 "성공 편향"이 생긴다는 게 이 논문의 주장입니다. 그래서 우리도 같은 상황의 <b>성공 카드와 실패 카드를 한 쌍으로</b> 묶었습니다.</div>
+</section>
+
+<section>
+<span class="tag real">논문 2 · Similar Is Not Useful</span>
+<h2>4. 비슷한 것 5개는 무작위 5개와 같았다</h2>
+<svg viewBox="0 0 960 300">
+<text x="40" y="40">LIBERO 19과제, 셀당 760 에피소드 성공률(표 1, p.4)</text>
+<text x="40" y="100">유사도(DINOv2) 상위 5</text><rect class="gx" x="250" y="82" width="433" height="26" rx="4" fill="var(--mut)" style="--d:.2s"/><text class="f" x="693" y="102" style="--d:1s">55.7%</text>
+<text x="40" y="150">무작위 5</text><rect class="gx" x="250" y="132" width="432" height="26" rx="4" fill="var(--mut)" style="--d:.5s"/><text class="f" x="692" y="152" style="--d:1.3s">55.5%</text>
+<text x="40" y="200" style="fill:var(--b)">효용 상위 5</text><rect class="gx" x="250" y="182" width="516" height="26" rx="4" fill="var(--b)" style="--d:.9s"/><text class="f" x="776" y="202" style="--d:1.8s;fill:var(--b)">66.4%</text>
+<text class="s f" x="40" y="260" style="--d:2.2s">효용 = 그 시연을 넣고 실제로 600번 돌려 본 성공률을 회귀(과제당 약 8.4 GPU시간)</text>
+</svg>
+<div class="say">논문은 효용을 구하려고 시뮬레이터를 아주 많이 돌렸습니다. 우리는 <b>이미 기록된 롤아웃 11,200개의 결과</b>가 있으니, 돌리지 않고 기록으로 흉내 냈습니다.</div>
+</section>
+
+<section>
+<span class="tag">비유 → 실제</span>
+<h2>5. 연습 문제와 시험지를 나눈다</h2>
+<svg viewBox="0 0 960 280">
+<rect class="box" x="40" y="70" width="230" height="120" rx="10"/><text x="60" y="105">recoveries.jsonl</text><text class="s" x="60" y="130">복구 시도 6,173건</text>
+<g class="mv" style="--fx:-260px;--d:.4s"><rect x="360" y="40" width="260" height="80" rx="10" fill="var(--a)" opacity=".85"/><text x="380" y="75" style="fill:#fff">memory 4,758 = 연습 문제</text><text x="380" y="100" style="fill:#fff;font-size:12px">효용은 여기서만 계산</text></g>
+<g class="mv" style="--fx:-260px;--d:.9s"><rect x="360" y="150" width="260" height="80" rx="10" fill="var(--y)" opacity=".9"/><text x="380" y="185" style="fill:#fff">eval 1,415 = 시험지</text><text x="380" y="210" style="fill:#fff;font-size:12px">맞는지 채점만</text></g>
+<text class="f" x="660" y="120" style="--d:1.5s">논문: 초기 상태 0~9로 맞추고</text>
+<text class="f" x="660" y="145" style="--d:1.6s">10~49로 평가 (p.3)</text>
+<text class="s f" x="660" y="185" style="--d:1.9s">분할은 1차 작업 때 (task, init) 해시로</text>
+<text class="s f" x="660" y="205" style="--d:1.9s">정해 둔 것 그대로</text>
+</svg>
+<div class="say">시험지를 보고 공부하면 점수가 부풀려집니다. 그래서 효용은 memory 쪽 기록으로만 만들고, eval 쪽은 채점할 때만 썼습니다.</div>
+</section>
+
+<section>
+<span class="tag real">실제 코드</span>
+<h2>6. "같은 상황"끼리 묶는다: 좁은 묶음부터, 표본이 적으면 넓게</h2>
+<svg viewBox="0 0 960 330">
+<g class="f" style="--d:.1s"><rect x="40" y="30" width="880" height="56" rx="8" fill="var(--a)" opacity=".18"/><text x="60" y="64">L1  태스크 · 실패 유형 · 대상 물체 · 상대 위치 칸</text><text class="s" x="680" y="64">281개 상황 → 카드 4,270</text></g>
+<g class="f" style="--d:.6s"><rect x="90" y="100" width="780" height="56" rx="8" fill="var(--a)" opacity=".13"/><text x="110" y="134">L2  태스크 · 실패 유형 · 대상 물체</text><text class="s" x="680" y="134">→ 카드 431</text></g>
+<g class="f" style="--d:1.1s"><rect x="140" y="170" width="680" height="56" rx="8" fill="var(--a)" opacity=".09"/><text x="160" y="204">L3  실패 유형 · 대상 물체</text><text class="s" x="680" y="204">→ 카드 44</text></g>
+<g class="f" style="--d:1.6s"><rect x="190" y="240" width="580" height="56" rx="8" fill="var(--a)" opacity=".06"/><text x="210" y="274">L4  실패 유형</text><text class="s" x="680" y="274">→ 카드 13</text></g>
+<text class="s f" x="40" y="320" style="--d:2s">상대 위치 칸 = 물체가 그리퍼의 앞·뒤·왼·오·위·아래 중 어디 × 3cm 안 / 3~8cm / 8cm 넘게 → 18칸. 표본 8개 미만이면 한 칸 아래(넓은) 묶음으로 내려감</text>
+</svg>
+<pre>def rel_bin(rel):                      # tools/utility.py
+    axis = max(range(3), key=lambda i: abs(rel[i]))
+    word = AXIS_WORDS[(axis, 1 if rel[axis] &gt;= 0 else -1)]   # ahead/left/below…
+    dist = "near" if d &lt; 0.03 else ("mid" if d &lt; 0.08 else "far")
+
+def pick_level(r, sit):
+    for lv in ("L1", "L2", "L3", "L4"):
+        if sit[lv][key].n &gt;= 8: return lv, key</pre>
+</section>
+
+<section>
+<span class="tag real">실제 코드</span>
+<h2>7. 점수 매기기: 표본이 적으면 "위 묶음 평균" 쪽으로 당긴다</h2>
+<svg viewBox="0 0 960 300">
+<text x="40" y="40">예: 어떤 상황에서 "위로 물러났다가 재시도"가 2번 중 2번 회복</text>
+<text class="s" x="40" y="80">그대로 믿으면 100%</text><rect class="gx" x="250" y="64" width="600" height="22" rx="4" fill="var(--mut)" style="--d:.2s"/>
+<text class="s" x="40" y="125">위 묶음 평균</text><rect class="gx" x="250" y="109" width="234" height="22" rx="4" fill="var(--a)" style="--d:.6s"/><text class="s f" x="494" y="125" style="--d:1.2s">39%</text>
+<text x="40" y="170" style="fill:var(--b)">수축 결과</text><rect class="gx" x="250" y="154" width="338" height="22" rx="4" fill="var(--b)" style="--d:1.1s"/><text class="f" x="598" y="171" style="--d:1.8s;fill:var(--b)">(2 + 5×0.39) / (2 + 5) ≈ 56%</text>
+<g class="f" style="--d:2.2s">
+<rect x="40" y="205" width="880" height="70" rx="10" fill="var(--b)" opacity=".12"/>
+<text x="60" y="235">방법 효용 u = 0.6 × 복구율 + 0.3 × 시도당 최종 성공률 + 0.1 × 회복 속도</text>
+<text x="60" y="260">카드 효용 = 0.5 × 이 카드 자신이 회복했나 + 0.5 × 그 방법의 u</text>
+</g>
+</svg>
+<div class="say">식당 비유로 말하면, 후기 2개짜리 별 5점 가게를 동네 평균 쪽으로 조금 깎아서 보는 것입니다. 논문에서도 개별 점수는 잡음이 커서(일치도 0.14) <b>묶음 통계</b>가 중요했습니다.</div>
+<pre>def shrunk(k, n, prior):
+    return (k + 5.0 * prior) / (n + 5.0)
+"u": 0.6 * rec + 0.3 * fin + 0.1 * spd
+"utility": 0.5 * own + 0.5 * mu["u"]</pre>
+</section>
+
+<section>
+<span class="tag real">결과물</span>
+<h2>8. 카드 두 종류를 새로 만든다: 대조 쌍 840개, 교훈 210개</h2>
+<svg viewBox="0 0 960 330">
+<rect class="box f" x="30" y="20" width="440" height="290" rx="12" style="stroke:var(--b)"/>
+<text class="f" x="50" y="50" style="--d:.1s">🔀 대조 쌍 카드</text>
+<text class="s f" x="50" y="80" style="--d:.3s">상황: 태스크 0, 토마토소스 잡기 실패, 물체가 아래 8cm+</text>
+<rect class="mv" x="50" y="95" width="400" height="80" rx="8" fill="var(--b)" fill-opacity=".18" style="--fx:-30px;--d:.6s"/>
+<text class="f" x="62" y="120" style="--d:.8s;fill:var(--b)">따라 할 것</text><text class="s f" x="62" y="142" style="--d:.8s">그리퍼 열고 5cm 위로 물러났다가 다시 내려와</text><text class="s f" x="62" y="160" style="--d:.8s">캔을 잡아 들어 올림, 6.1초 만에 회복</text>
+<rect class="mv" x="50" y="185" width="400" height="80" rx="8" fill="var(--c)" fill-opacity=".18" style="--fx:-30px;--d:1.1s"/>
+<text class="f" x="62" y="210" style="--d:1.3s;fill:var(--c)">피할 것</text><text class="s f" x="62" y="232" style="--d:1.3s">4번 연속 실패, 옆으로 조금 다가가기만 함</text><text class="s f" x="62" y="250" style="--d:1.3s">끝까지 회복 못 함</text>
+<text class="s f" x="50" y="292" style="--d:1.6s">짝: 같은 상황 · 다른 롤아웃 · 상대 위치가 가장 가까운 것</text>
+<rect class="box f" x="490" y="20" width="440" height="290" rx="12" style="stroke:var(--d);--d:1.8s"/>
+<text class="f" x="510" y="50" style="--d:1.9s">📝 교훈 카드 (기억 통합)</text>
+<text class="s f" x="510" y="80" style="--d:2.1s">태스크 0, 알파벳 수프 잡기 실패, 아래 8cm+</text>
+<text class="f" x="510" y="115" style="--d:2.3s">다시 다가가기: 302번 중 59번 회복</text><rect class="gx" x="510" y="124" width="78" height="10" rx="3" fill="var(--b)" style="--d:2.4s"/>
+<text class="f" x="510" y="160" style="--d:2.6s">같은 자리 다시 잡기: 3번 중 0번</text><rect class="gx" x="510" y="169" width="4" height="10" rx="3" fill="var(--c)" style="--d:2.7s"/>
+<text class="f" x="510" y="215" style="--d:3s;fill:var(--d)">권고: 다시 다가가기 우선</text>
+<text class="s f" x="510" y="260" style="--d:3.3s">회복 기록이 0인 상황 69개는</text>
+<text class="s f" x="510" y="280" style="--d:3.3s">"코드 스킬·재계획으로 넘김"</text>
+</svg>
+<div class="say">RoboHarness의 "기억 통합"은 비슷한 기억들을 모아 교훈을 고쳐 쓰는 단계입니다. 우리 버전은 <b>상황×방법 통계를 다시 계산</b>해 교훈 카드를 덮어씁니다. 원본 기록은 DB에 그대로 남습니다.</div>
+</section>
+
+<section>
+<span class="tag real">검색 흐름</span>
+<h2>9. 실제로 찾을 때: 20개 찾고 → 효용으로 줄 세워 → 5개</h2>
+<svg viewBox="0 0 960 260">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mut)"/></marker></defs>
+<g class="f"><rect class="box" x="20" y="90" width="160" height="70" rx="10"/><text x="38" y="120">실패 상황</text><text class="s" x="38" y="142">질의 문장</text></g>
+<path class="f" d="M182,125H222" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)" style="--d:.3s"/>
+<g class="f" style="--d:.4s"><rect class="box" x="230" y="90" width="180" height="70" rx="10"/><text x="246" y="120">AutoRAG</text><text class="s" x="246" y="142">비슷한 카드 20장</text></g>
+<g class="f" style="--d:.6s">
+<rect x="250" y="175" width="10" height="30" fill="var(--c)"/><rect x="264" y="175" width="10" height="30" fill="var(--b)"/><rect x="278" y="175" width="10" height="30" fill="var(--c)"/><rect x="292" y="175" width="10" height="30" fill="var(--c)"/><rect x="306" y="175" width="10" height="30" fill="var(--b)"/><rect x="320" y="175" width="10" height="30" fill="var(--c)"/><rect x="334" y="175" width="10" height="30" fill="var(--c)"/><rect x="348" y="175" width="10" height="30" fill="var(--b)"/><rect x="362" y="175" width="10" height="30" fill="var(--c)"/><rect x="376" y="175" width="10" height="30" fill="var(--c)"/>
+</g>
+<path class="f" d="M412,125H452" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)" style="--d:.9s"/>
+<g class="f" style="--d:1s"><rect class="box" x="460" y="90" width="200" height="70" rx="10" style="stroke:var(--a)"/><text x="476" y="120">card_utility 조인</text><text class="s" x="476" y="142">효용 높은 순 상위 5</text></g>
+<g class="mv" style="--fy:30px;--d:1.3s">
+<rect x="490" y="175" width="10" height="30" fill="var(--b)"/><rect x="504" y="175" width="10" height="30" fill="var(--b)"/><rect x="518" y="175" width="10" height="30" fill="var(--b)"/><rect x="532" y="175" width="10" height="30" fill="var(--c)"/><rect x="546" y="175" width="10" height="30" fill="var(--c)"/>
+</g>
+<path class="f" d="M662,125H702" stroke="var(--mut)" stroke-width="2" marker-end="url(#a2)" style="--d:1.7s"/>
+<g class="f" style="--d:1.8s"><rect class="box" x="710" y="70" width="230" height="110" rx="10" style="stroke:var(--b)"/><text x="726" y="100">Qwen에게 전달</text><text class="s" x="726" y="125">카드 5 + 교훈 1</text><text class="s" x="726" y="145">+ 대조 쌍 1~2</text><text class="s" x="726" y="165">DB 조회 합계 0.7ms</text></g>
+</svg>
+<div class="say">논문에서도 효과는 카드가 3~5개일 때 컸고, 10개가 되면 사라졌습니다. 그래서 마지막에 넘기는 카드는 5장으로 작게 유지합니다.</div>
+</section>
+
+<section>
+<span class="tag real">채점</span>
+<h2>10. 시험지(eval)로 채점한 결과</h2>
+<svg viewBox="0 0 960 330">
+<text x="40" y="36">① eval 복구 성공을 얼마나 잘 맞히나 (AUC, 0.5 = 찍기)</text>
+<text class="s" x="40" y="72">실패 유형만 보고</text><rect class="gx" x="230" y="58" width="375" height="20" rx="4" fill="var(--mut)" style="--d:.2s"/><text class="f" x="615" y="74" style="--d:1s">0.625</text>
+<text class="s" x="40" y="104" style="fill:var(--b)">상황×방법 효용</text><rect class="gx" x="230" y="90" width="502" height="20" rx="4" fill="var(--b)" style="--d:.6s"/><text class="f" x="742" y="106" style="--d:1.4s;fill:var(--b)">0.836</text>
+<text x="40" y="160">② 상위 5장 중 "복구 성공 카드" 비율 (eval 질의 1,395개)</text>
+<text class="s" x="40" y="196">유사도(상대 위치 거리)</text><rect class="gx" x="230" y="182" width="175" height="20" rx="4" fill="var(--mut)" style="--d:1.6s"/><text class="f" x="415" y="198" style="--d:2.2s">0.175</text>
+<text class="s" x="40" y="228">무작위</text><rect class="gx" x="230" y="214" width="180" height="20" rx="4" fill="var(--mut)" style="--d:1.9s"/><text class="f" x="420" y="230" style="--d:2.5s">0.180</text>
+<text class="s" x="40" y="260" style="fill:var(--b)">효용 재정렬</text><rect class="gx" x="230" y="246" width="372" height="20" rx="4" fill="var(--b)" style="--d:2.2s"/><text class="f" x="612" y="262" style="--d:2.9s;fill:var(--b)">0.372</text>
+<text class="s f" x="40" y="305" style="--d:3.2s;fill:var(--c)">주의: ②의 0.372는 점수에 "그 카드가 회복했나"가 들어 있어 일부는 당연하다. 진짜 근거는 ①</text>
+</svg>
+<div class="say">유사도 ≈ 무작위라는 모양은 논문 결과(55.7 ≈ 55.5)와 똑같이 나왔습니다. 그리고 연습 문제로 만든 효용이 시험지의 복구 성공을 0.836으로 맞혔습니다.</div>
+</section>
+
+<section>
+<span class="tag">남은 것</span>
+<h2>11. 아직 못 한 것: "진짜 먹어 보기" (닫힌 루프)</h2>
+<svg viewBox="0 0 960 270">
+<rect class="box f" x="40" y="40" width="400" height="190" rx="12"/>
+<text class="f" x="60" y="75" style="--d:.2s">오늘 한 것 = 후기 읽기</text>
+<text class="s f" x="60" y="110" style="--d:.4s">기록된 결과로 효용을 추정</text>
+<text class="s f" x="60" y="135" style="--d:.5s">"이 방법을 쓴 기록이 회복으로 끝났나"</text>
+<text class="s f" x="60" y="160" style="--d:.6s">→ 관찰 결과이지 인과 효과는 아님</text>
+<text class="s f" x="60" y="195" style="--d:.7s">시뮬레이터 재실행 0회</text>
+<path class="f" d="M450,135H510" stroke="var(--mut)" stroke-width="2" marker-end="url(#a3)" style="--d:1s"/>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mut)"/></marker></defs>
+<rect class="box f" x="520" y="40" width="400" height="190" rx="12" style="stroke:var(--y);--d:1.2s"/>
+<text class="f" x="540" y="75" style="--d:1.3s">해커톤 당일 = 직접 먹어 보기</text>
+<text class="s f" x="540" y="110" style="--d:1.5s">상황 10개 × 같은 시드 10회 × 카드 3종</text>
+<text class="s f" x="540" y="135" style="--d:1.6s">(유사도 / 효용 / 무작위) ≈ 300 에피소드</text>
+<text class="s f" x="540" y="160" style="--d:1.7s">McNemar로 비교, 결과는 다시 기억에 적재</text>
+<text class="s f" x="540" y="195" style="--d:1.8s;fill:var(--c)">시뮬레이터를 돌려야 해서 HQ 승인 후</text>
+</svg>
+<div class="say">정리하면 이렇습니다. ① 논문 두 편에서 "성공·실패를 같이 보여 주기"와 "비슷한 것 말고 도움 된 것 고르기"를 가져왔습니다. ② 그것을 기록된 데이터만으로 흉내 냈습니다. ③ 시험지로 채점해 효과가 있어 보이는 것까지 확인했습니다. 상세 내용은 <code>docs/design-from-papers.md</code>에 있습니다.</div>
+</section>
+
+<nav><button id="prev">← 이전</button><button id="replay">↻ 다시 재생</button><button id="next">다음 →</button></nav>
+<div class="hint">키보드 ← → 로도 넘길 수 있어요</div>
+</main>
+<script>
+const secs=[...document.querySelectorAll("section")];
+let i=0;
+function show(n){
+  i=Math.max(0,Math.min(secs.length-1,n));
+  secs.forEach((s,k)=>{
+    if(k===i){const c=s.cloneNode(true);c.classList.add("on");s.replaceWith(c);secs[k]=c;}
+    else s.classList.remove("on");
+  });
+  document.getElementById("prog").textContent=(i+1)+" / "+secs.length;
+  document.getElementById("barfill").style.width=((i+1)/secs.length*100)+"%";
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===secs.length-1;
+}
+document.getElementById("prev").onclick=()=>show(i-1);
+document.getElementById("next").onclick=()=>show(i+1);
+document.getElementById("replay").onclick=()=>show(i);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1);});
+show((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>
