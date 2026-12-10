@@ -13,6 +13,10 @@
 - 사용자가 확인한 공개 저장소는 `https://github.com/Sehyeogkim/QWEN_Hackathon.git`, 사용자 요청으로 기본 브랜치를 `main`으로 변경했다. 기존 `doheon`은 유지한다. 이 로컬 폴더는 Git 체크아웃이 아니므로 원격 파일과 로컬 파일을 동일시하지 않는다.
 - 팀 공유용 Vercel 사이트는 `web/`이며 프로젝트 이름은 `qwen-hackathon-wemine`이다. 실제 실험 UI와 분리된 임시 정적 화면부터 배포한다. 운영 기준은 `main`, Root Directory는 `web`이다. 공유 주소는 `https://qwen-hackathon-wemine.vercel.app`이며 첫 직접 배포는 완료됐다. GitHub 앱 저장소 허용과 Git 자동 배포 연결을 완료했다. `main`이 Production Branch다.
 
+## 13시 이후 새 데모 구현
+
+공유 사이트 `web/`는 2026-12-10 13:00 KST 이후 새로 작성한 Vite 앱이다. 기존 replay_ui 소스를 복사·이식하지 않았으며 에셋·기록 데이터만 재사용했다. 실행·수정·데이터 조건은 `web/README.md`와 `web/BUILD_PROVENANCE.md`를 따른다. Vercel은 Framework Vite, Install `npm ci`, Build `npm run build`, Output `dist`로 설정했다. `main` 자동 배포와 기존 운영 주소를 유지한다.
+
 ## 해커톤 요구사항
 
 | 항목 | 원문 기준 |

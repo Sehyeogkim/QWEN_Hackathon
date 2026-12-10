@@ -7,3 +7,10 @@ __pycache__/
 bench/data_snapshot/
 bench/run1_aborted/
 bench/*.log
+
+# Local deployment and credentials
+.vercel/
+node_modules/
+.env
+.env.*
+.DS_Store
