@@ -75,3 +75,10 @@
 - tools/utility.py
 - tools/write_report.py
 - tools/zipwalk.py
+
+## 2026-12-10 10:35 — doheon
+
+덱 안내 수정: 발표 덱 마지막 장을 QWEN_Hackathon doheon 기준으로, 3번 장 번역 안내 문구 삭제
+
+바뀐 파일:
+- docs/deck/index.html
