@@ -3,6 +3,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import loadMujoco from "mujoco-js";
+import { createWorkcell } from "./workcell.js";
+import { chooseToteLanding } from "./placement.js";
 
 let modulePromise;
 let instanceSequence = 0;
@@ -131,72 +133,6 @@ function primitiveGeometry(type, size) {
   }
 }
 
-function createWorkcell(scene) {
-  const group = new THREE.Group();
-  const resources = [];
-  const steel = new THREE.MeshStandardMaterial({
-    color: "#6d7c8c",
-    metalness: 0.65,
-    roughness: 0.42,
-  });
-  const rubber = new THREE.MeshStandardMaterial({
-    color: "#263e4b",
-    roughness: 0.9,
-  });
-  const red = new THREE.MeshStandardMaterial({
-    color: "#be514b",
-    roughness: 0.65,
-  });
-  resources.push(steel, rubber, red);
-  function box(size, position, material) {
-    const geometry = new THREE.BoxGeometry(...size);
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(...position);
-    mesh.receiveShadow = true;
-    mesh.castShadow = true;
-    resources.push(geometry);
-    group.add(mesh);
-    return mesh;
-  }
-  // Display furniture only. It does not alter recorded robot or object coordinates.
-  box([1.12, 1.65, 0.07], [0.02, -0.43, 0.385], steel);
-  box([1.02, 1.65, 0.014], [0.02, -0.43, 0.427], rubber);
-  for (const x of [-0.47, 0.51])
-    for (const y of [-1.1, 0.23])
-      box([0.045, 0.045, 0.38], [x, y, 0.19], steel);
-  for (let y = -1.2; y < 0.4; y += 0.16)
-    box([1.01, 0.006, 0.002], [0.02, y, 0.436], steel);
-  box([0.22, 0.25, 0.4], [-0.51, 0, 0.2], steel);
-  const binX = 0.98,
-    binY = -0.1;
-  box([0.78, 0.65, 0.025], [binX, binY, 0.4075], red);
-  for (const x of [binX - 0.38, binX + 0.38])
-    box([0.02, 0.65, 0.2], [x, binY, 0.52], red);
-  for (const y of [binY - 0.315, binY + 0.315])
-    box([0.78, 0.02, 0.2], [binX, y, 0.52], red);
-  const pusher = box([0.018, 0.62, 0.16], [-0.44, -0.1, 0.52], steel);
-  const floorGeometry = new THREE.PlaneGeometry(12, 12);
-  const floorMaterial = new THREE.MeshStandardMaterial({
-    color: "#a5afb7",
-    roughness: 0.96,
-  });
-  const floor = new THREE.Mesh(floorGeometry, floorMaterial);
-  floor.position.z = -0.015;
-  floor.receiveShadow = true;
-  resources.push(floorGeometry, floorMaterial);
-  group.add(floor);
-  scene.add(group);
-  return {
-    group,
-    floor,
-    pusher,
-    dispose() {
-      scene.remove(group);
-      resources.forEach((resource) => resource.dispose());
-    },
-  };
-}
-
 export async function createReplayScene(
   container,
   { onStatus = () => {} } = {},
@@ -232,7 +168,7 @@ export async function createReplayScene(
     "width:100%;height:100%;display:block;touch-action:none";
   container.appendChild(renderer.domElement);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(-0.1, -0.24, 0.69);
+  controls.target.set(-0.15, -0.3, 0.95);
   controls.enableDamping = true;
   controls.minDistance = 0.55;
   controls.maxDistance = 6;
@@ -306,6 +242,7 @@ export async function createReplayScene(
   const mujoco = await (modulePromise ||= loadMujoco());
   const fsRoot = `/replay_${id}`;
   mujoco.FS.mkdir(fsRoot);
+  const writtenAssets = new Set();
 
   function clearModel() {
     if (!current) return;
@@ -317,42 +254,266 @@ export async function createReplayScene(
     lastFrame = -1;
   }
 
-  function applyTransport() {
-    if (!current) return;
-    const progress = Math.min(1, Math.max(0, Number(stage.progress) || 0));
-    const smooth = (value) => value * value * (3 - 2 * value);
-    const feeding = stage.phase === "feeding";
-    const successful = current.rollout.result?.success === true;
-    const discharge = stage.phase === "discharging" && successful;
-    const done = stage.phase === "finished" && successful;
-    const feedY =
-      stage.phase === "idle"
-        ? -1.05
-        : feeding
-          ? -1.05 * (1 - smooth(progress))
-          : 0;
-    const dischargeProgress = done
-      ? 1
-      : discharge
-        ? smooth(Math.min(1, progress / 0.72))
-        : 0;
-    for (const item of current.objects) {
-      item.object.matrix.copy(item.originalMatrix);
-      if (item.transportable) {
-        item.object.matrix.elements[13] += feedY;
-        if (!item.goalObject)
-          item.object.matrix.elements[12] += 1.15 * dischargeProgress;
-      }
-      item.object.matrixWorldNeedsUpdate = true;
+  const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+  const smooth = (v) => {
+    const t = clamp(v, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  function groupBounds(items, displayed = false) {
+    const result = new THREE.Box3();
+    for (const item of items) {
+      if (!item.object.geometry.boundingBox)
+        item.object.geometry.computeBoundingBox();
+      const bounds = item.object.geometry.boundingBox
+        .clone()
+        .applyMatrix4(displayed ? item.object.matrix : item.originalMatrix);
+      if (displayed) bounds.translate(new THREE.Vector3(0, 0, current.offset));
+      result.union(bounds);
     }
-    // This plate and the translations above are presentation only. No physics
-    // state, recorded qpos, success flag, or collision outcome is changed.
-    const plateProgress = !discharge
-      ? 0
-      : progress <= 0.72
-        ? smooth(progress / 0.72)
-        : 1 - smooth((progress - 0.72) / 0.28);
-    workcell.pusher.position.x = -0.44 + 1.15 * plateProgress;
+    return result;
+  }
+  function frameOriginalView() {
+    if (!current?.layout) return;
+    const l = current.layout;
+    controls.target.set(
+      (l.x0 + l.x1) / 2 + 0.1,
+      (l.y0 + l.y1) / 2,
+      l.top + 0.15,
+    );
+    const minX = Math.min(l.robotBase.x - 0.2, l.x0 - 0.1),
+      maxX = l.b.x + l.b.width / 2 + 0.14;
+    const minY = l.y0 - 1.56,
+      maxY = l.a.y + l.a.depth / 2 + 0.05;
+    const radius = Math.hypot(maxX - minX, maxY - minY, 1.82) / 2;
+    const direction = new THREE.Vector3(1.1, -1.7, 1.55)
+      .normalize()
+      .multiplyScalar(Math.max(2.6, radius * 1.75));
+    camera.position.copy(controls.target).add(direction);
+    controls.update();
+  }
+  function configureLayout() {
+    const groups = new Map();
+    for (const item of current.objects) {
+      if (!item.transportable && !item.basketObject) continue;
+      const key = item.rootName;
+      if (!groups.has(key))
+        groups.set(key, {
+          name: key,
+          items: [],
+          goal: item.goalObject,
+          basket: item.basketObject,
+          fall: null,
+        });
+      groups.get(key).items.push(item);
+    }
+    const tasks = [...groups.values()].filter((g) => !g.basket);
+    const native = new THREE.Box3();
+    for (const group of tasks) native.union(groupBounds(group.items));
+    const basket = [...groups.values()].find((g) => g.basket);
+    const basketBounds = basket
+      ? groupBounds(basket.items)
+      : new THREE.Box3(
+          new THREE.Vector3(-0.1, 0.18, 0.42),
+          new THREE.Vector3(0.1, 0.36, 0.59),
+        );
+    const baseId = current.payload.body_names.indexOf("robot0_base");
+    const baseX = baseId >= 0 ? current.data.xpos[baseId * 3] : -0.51;
+    const x0 = baseX + 0.15;
+    const x1 = Math.max(native.max.x + 0.14, x0 + 0.68);
+    let y0 = native.min.y - 0.1;
+    let y1 = Math.max(
+      native.max.y + 0.02,
+      Math.min(native.max.y + 0.1, basketBounds.min.y - 0.03),
+    );
+    if (y1 - y0 < 0.62) y0 = (y0 + y1) / 2 - 0.31;
+    const depth = Math.max(0.44, y1 - y0 + 0.06);
+    const basketCenter = basketBounds.getCenter(new THREE.Vector3());
+    const aX = clamp(basketCenter.x, x0 + 0.23 + 0.02, x1 - 0.23 - 0.02);
+    const layout = {
+      x0,
+      x1,
+      y0,
+      y1,
+      top: 0.87,
+      a: {
+        x: aX,
+        y: y1 + depth / 2 + 0.035,
+        width: 0.46,
+        depth,
+        height: 0.32,
+        base: 0.55,
+        floor: 0.558,
+      },
+      b: {
+        x: x1 + 0.255,
+        y: (y0 + y1) / 2,
+        width: 0.46,
+        depth,
+        height: 0.32,
+        base: 0.44,
+        floor: 0.448,
+      },
+      parkX: x0 - 0.04,
+      endX: x1 + 0.12,
+      guideZ: 0.87 + Math.max(0.34, native.max.z - native.min.z + 0.06),
+      robotBase: {
+        x: baseX,
+        y: baseId >= 0 ? current.data.xpos[baseId * 3 + 1] : 0,
+        z:
+          (baseId >= 0 ? current.data.xpos[baseId * 3 + 2] : 0.42) +
+          (0.87 - native.min.z),
+      },
+    };
+    current.offset = 0.87 - native.min.z;
+    current.group.position.z = current.offset;
+    current.layout = layout;
+    current.taskGroups = tasks;
+    current.forceCollect = false;
+    current.aPlacements = new Map();
+    const bPlacements = [];
+    for (const g of tasks) {
+      g.startBounds = groupBounds(g.items);
+      g.center = g.startBounds.getCenter(new THREE.Vector3());
+      const size = g.startBounds.getSize(new THREE.Vector3());
+      const nativeCenterX = (native.min.x + native.max.x) / 2;
+      const bx = clamp(
+        layout.b.x + g.center.x - nativeCenterX,
+        layout.b.x - 0.23 + 0.022 + size.x / 2,
+        layout.b.x + 0.23 - 0.022 - size.x / 2,
+      );
+      const by = clamp(
+        g.center.y,
+        layout.b.y - depth / 2 + 0.022 + size.y / 2,
+        layout.b.y + depth / 2 - 0.022 - size.y / 2,
+      );
+      if (!g.goal) {
+        const landing = chooseToteLanding(
+          layout.b,
+          size,
+          { x: bx, y: by },
+          bPlacements,
+        );
+        bPlacements.push(landing);
+        g.destination = landing;
+      } else g.destination = { x: bx, y: by };
+      g.fall = null;
+    }
+    workcell.configure(layout);
+    frameOriginalView();
+    applyTransport();
+  }
+  function applyTransport() {
+    if (!current?.layout) return;
+    const layout = current.layout;
+    const progress = clamp(Number(stage.progress) || 0, 0, 1);
+    const feeding = stage.phase === "feeding",
+      idle = stage.phase === "idle";
+    const success = current.rollout.result?.success === true;
+    const discharge = stage.phase === "discharging" && success;
+    const done = stage.phase === "finished" && success;
+    const feedY = idle ? -1.5 : feeding ? -1.5 * (1 - smooth(progress)) : 0;
+    const push = done ? 1 : discharge ? smooth(progress / 0.72) : 0;
+    const dropB = done ? 1 : discharge ? smooth((progress - 0.58) / 0.3) : 0;
+    const gripIndex = current.payload.site_names.indexOf("gripper0_grip_site");
+    const grip =
+      gripIndex >= 0
+        ? new THREE.Vector3().fromArray(current.data.site_xpos, gripIndex * 3)
+        : null;
+    const open = current.data.qpos[7] - current.data.qpos[8] > 0.075;
+    for (const item of current.objects)
+      item.object.matrix.copy(item.originalMatrix);
+    for (const g of current.taskGroups) {
+      const raw = groupBounds(g.items);
+      const center = raw.getCenter(new THREE.Vector3());
+      let dx = 0,
+        dy = feedY,
+        dz = 0;
+      if (g.goal && !idle && !feeding) {
+        const inside =
+          Math.abs(center.x - layout.a.x) < layout.a.width / 2 - 0.015 &&
+          Math.abs(center.y - layout.a.y) < layout.a.depth / 2 - 0.015;
+        const released = open || (grip && center.distanceTo(grip) > 0.13);
+        if (inside && (released || current.forceCollect) && !g.fall) {
+          const landing = chooseToteLanding(
+            layout.a,
+            raw.getSize(new THREE.Vector3()),
+            center,
+            [...current.aPlacements.values()],
+          );
+          current.aPlacements.set(g.name, landing);
+          g.fall = { time: current.seconds, landing };
+        }
+        const collecting = Boolean(g.fall);
+        if (collecting) {
+          const ratio = current.forceCollect
+            ? 1
+            : smooth((current.seconds - g.fall.time) / 0.55);
+          dx = (g.fall.landing.x - center.x) * ratio;
+          dy = (g.fall.landing.y - center.y) * ratio;
+          dz =
+            Math.min(0, layout.a.floor - (raw.min.z + current.offset)) * ratio;
+        }
+      } else if (!g.goal && push > 0) {
+        dx = (g.destination.x - center.x) * push;
+        dy = (g.destination.y - center.y) * push;
+        dz = Math.min(0, layout.b.floor - (raw.min.z + current.offset)) * dropB;
+      }
+      for (const item of g.items) {
+        item.object.matrix.elements[12] += dx;
+        item.object.matrix.elements[13] += dy;
+        item.object.matrix.elements[14] += dz;
+        item.object.matrixWorldNeedsUpdate = true;
+      }
+    }
+    for (const item of current.objects)
+      item.object.matrixWorldNeedsUpdate = true;
+    workcell.updatePusher(discharge ? progress : 0);
+  }
+  function intersectsSweep(item, sweep) {
+    if (!groupBounds([item], true).intersectsBox(sweep)) return false;
+    const geometry = item.object.geometry;
+    const positions = geometry.getAttribute("position"),
+      indices = geometry.index;
+    const matrix = item.object.matrix.clone();
+    matrix.elements[14] += current.offset;
+    const triangle = new THREE.Triangle(),
+      count = indices ? indices.count : positions.count;
+    for (let i = 0; i < count; i += 3) {
+      triangle.a
+        .fromBufferAttribute(positions, indices ? indices.getX(i) : i)
+        .applyMatrix4(matrix);
+      triangle.b
+        .fromBufferAttribute(positions, indices ? indices.getX(i + 1) : i + 1)
+        .applyMatrix4(matrix);
+      triangle.c
+        .fromBufferAttribute(positions, indices ? indices.getX(i + 2) : i + 2)
+        .applyMatrix4(matrix);
+      if (sweep.intersectsTriangle(triangle)) return true;
+    }
+    return false;
+  }
+  function dischargeState() {
+    if (!current?.layout) return { clear: false, reason: "장면 준비 중" };
+    const l = current.layout;
+    const sweep = new THREE.Box3(
+      new THREE.Vector3(l.parkX - 0.0125, l.y0 - 0.01, 0.8705),
+      new THREE.Vector3(l.endX + 0.0125, l.y1 + 0.01, 0.9555),
+    );
+    const targets = current.taskGroups
+      .filter((g) => g.goal && groupBounds(g.items, true).intersectsBox(sweep))
+      .map((g) => g.name);
+    const robot = current.objects.filter((item) => item.robotObject);
+    const robotBlocked = robot.some((item) => intersectsSweep(item, sweep));
+    return {
+      clear: targets.length === 0 && !robotBlocked,
+      targets,
+      robotBlocked,
+      reason: targets.length
+        ? "목표 물체가 아직 밀대 구역에 있습니다."
+        : robotBlocked
+          ? "로봇이 아직 밀대 구역에 있습니다."
+          : "",
+    };
   }
 
   function seek(seconds) {
@@ -371,6 +532,11 @@ export async function createReplayScene(
     }
     if (lo === lastFrame) return;
     const recorded = frames[lo];
+    if (recorded.t < current.seconds) {
+      current.forceCollect = false;
+      current.aPlacements?.clear();
+      current.taskGroups?.forEach((g) => (g.fall = null));
+    }
     if (recorded.qpos.length !== current.model.nq)
       throw new Error("Recorded qpos dimension differs from scene");
     current.data.qpos.set(recorded.qpos);
@@ -400,8 +566,8 @@ export async function createReplayScene(
         1,
       );
     }
-    applyTransport();
     current.seconds = recorded.t;
+    applyTransport();
     lastFrame = lo;
   }
 
@@ -410,11 +576,12 @@ export async function createReplayScene(
       throw new Error("Rollout contains no recorded frames");
     const ticket = ++generation;
     stage = { phase: "working", progress: 0 };
-    workcell.pusher.position.x = -0.44;
+    workcell.updatePusher(0);
     if (current?.hash === rollout.scene) {
       current.rollout = rollout;
       lastFrame = -1;
       seek(0);
+      configureLayout();
       return;
     }
     onStatus("장면과 원본 모델 에셋을 불러오는 중…");
@@ -439,9 +606,14 @@ export async function createReplayScene(
       payload.assets.map(async (asset) => {
         if (!/^assets\/[\w.-]+$/.test(asset.path))
           throw new Error("Unexpected asset path");
+        const path = `${folder}/${asset.path}`;
+        if (writtenAssets.has(path)) return;
         const bytes = await getBytes(asset.url);
         if (ticket !== generation || disposed) return;
-        mujoco.FS.writeFile(`${folder}/${asset.path}`, bytes);
+        // Keep scene assets immutable in MEMFS. Rewriting identical assets on
+        // every compile can exhaust MuJoCo's 2GiB WASM limit on a third load.
+        mujoco.FS.writeFile(path, bytes);
+        writtenAssets.add(path);
         completed++;
         if (completed % 10 === 0 || completed === payload.assets.length)
           onStatus(`원본 에셋 ${completed}/${payload.assets.length}`);
@@ -462,7 +634,13 @@ export async function createReplayScene(
     mujoco.FS.writeFile(`${folder}/scene.xml`, displayXml);
     onStatus("MuJoCo 장면을 컴파일하는 중…");
     clearModel();
-    const model = mujoco.MjModel.loadFromXML(`${folder}/scene.xml`);
+    let model;
+    try {
+      model = mujoco.MjModel.loadFromXML(`${folder}/scene.xml`);
+    } catch (error) {
+      const detail = typeof error?.what === "function" ? error.what() : error?.message;
+      throw new Error(detail || String(error));
+    }
     if (!model || model.nq !== rollout.frames[0].qpos.length) {
       model?.delete();
       throw new Error("MuJoCo model and recording do not match");
@@ -581,13 +759,23 @@ export async function createReplayScene(
       const rootName = payload.body_names[movingRoot] || "";
       const transportable =
         movingRoot > 0 && !/basket|robot|gripper/i.test(rootName);
-      const goalObject = /alphabet_soup|tomato_sauce|water_bottle/i.test(
-        rootName,
+      const bottleTask =
+        rollout.task_id === 100 || /water bottle/i.test(rollout.task || "");
+      const goalObject = bottleTask
+        ? /water_bottle/i.test(rootName)
+        : /alphabet_soup|tomato_sauce/i.test(rootName);
+      const basketObject = /basket/i.test(rootName);
+      const robotObject = /robot|gripper|mount/i.test(
+        payload.body_names[body] || "",
       );
+      object.visible = !basketObject;
       group.add(object);
       objects.push({
         geom,
         object,
+        rootName,
+        basketObject,
+        robotObject,
         originalMatrix: new THREE.Matrix4(),
         transportable,
         goalObject,
@@ -603,6 +791,8 @@ export async function createReplayScene(
     current = {
       model,
       data,
+      payload,
+      offset: 0,
       hash: rollout.scene,
       rollout,
       group,
@@ -612,6 +802,7 @@ export async function createReplayScene(
     };
     scene.add(group);
     seek(0);
+    configureLayout();
     onStatus(
       `원본 기록 준비 완료 · ${objects.length}개 시각 메시 · ${rollout.frames.length}프레임`,
     );
@@ -621,6 +812,14 @@ export async function createReplayScene(
     load,
     seek,
     resize,
+    prepareDischarge() {
+      if (current?.rollout.result?.success) {
+        current.forceCollect = true;
+        applyTransport();
+      }
+      return dischargeState();
+    },
+    getDischargeState: dischargeState,
     setStage(value) {
       stage =
         typeof value === "string"
@@ -629,17 +828,25 @@ export async function createReplayScene(
               phase: value?.phase || "working",
               progress: value?.progress || 0,
             };
-      if (stage.phase === "idle" || stage.phase === "feeding") seek(0);
+      if (stage.phase === "idle" || stage.phase === "feeding") {
+        current?.taskGroups?.forEach((g) => (g.fall = null));
+        if (current) {
+          current.forceCollect = false;
+          current.aPlacements?.clear();
+        }
+        seek(0);
+      }
       applyTransport();
     },
     resetView() {
-      camera.position.set(1.85, 1.05, 1.85);
-      controls.target.set(-0.1, -0.24, 0.69);
-      controls.update();
+      frameOriginalView();
     },
     getDebugState() {
       return {
         scene: current?.hash,
+        layout: current?.layout,
+        displayOffset: current?.offset,
+        discharge: dischargeState(),
         frame: lastFrame,
         time: current?.seconds,
         nq: current?.model.nq,

@@ -44,7 +44,7 @@ $("#app").innerHTML = `
 <main><section class="intro"><div><p class="eyebrow">BUILD WITH QWEN · AUTORAG HACKATHON</p><h1>Robots fail. <span>They don't have to forget.</span></h1><p class="subtitle">실패·복구 경험을 검색하는 로봇 기억 층</p></div><div class="intro-note">실제 LIBERO 기록 재생<br><strong>Library → Recover → Generalize</strong></div></section>
 <nav class="steps" aria-label="데모 단계">${stepNames.map((s, i) => `<button class="step ${i === 0 ? "active" : ""}" data-step="${i}" aria-current="${i === 0 ? "step" : "false"}"><span class="step-number">0${i + 1}</span><span>${s}<small>${["경험을 모으다", "실패에서 회복하다", "새로운 물체를 만나다"][i]}</small></span><span class="step-arrow">↗</span></button>`).join("")}</nav>
 <div class="section-heading"><div><span class="eyebrow" id="chapter">01 / LIBRARY</span><h2 id="step-description">${descriptions[0]}</h2></div><div class="step-switch"><button id="previous" aria-label="이전 단계">←</button><button id="next" aria-label="다음 단계">→</button></div></div>
-<div class="workspace"><section class="viewer-panel" aria-label="로봇 기록 재생"><div class="viewer-toolbar"><div class="viewer-title"><span class="record-dot"></span><span id="task-title">LIBERO · task 0</span></div><button id="camera-reset" class="button quiet small">⌖ 기본 시점</button></div><div id="scene"><div class="scene-loading" id="scene-loading"><div class="spinner"></div><span>기록과 장면 준비 중</span></div></div><div class="viewer-overlay"><span class="badge" id="phase-label">기록 준비</span><span class="badge outcome" id="outcome">기록 로딩 중</span></div><div class="transport"><button id="play" class="button primary" disabled>한 묶음 공급</button><button id="reset" class="button quiet" aria-label="처음으로">↺</button><div class="timeline"><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="기록 시간"><div><span id="time">0:00.0</span><span id="duration">0:00.0</span></div></div><label class="speed-label"><span class="sr-only">재생 속도</span><select id="speed">${[0.5, 1, 2, 4].map((s) => `<option value="${s}" ${s === 1 ? "selected" : ""}>${s}×</option>`).join("")}</select></label></div><div class="viewer-foot"><span id="record-id">기록을 불러오는 중</span><span>드래그 회전 · 스크롤 확대</span></div><div id="error" role="alert" hidden></div></section>
+<div class="workspace"><section class="viewer-panel" aria-label="로봇 기록 재생"><div class="viewer-toolbar"><div class="viewer-title"><span class="record-dot"></span><span id="task-title">LIBERO · task 0</span></div><button id="camera-reset" class="button quiet small">⌖ 기본 시점</button></div><div id="scene"><div class="scene-loading" id="scene-loading"><div class="spinner"></div><span>기록과 장면 준비 중</span></div></div><div class="viewer-overlay"><span class="badge" id="phase-label">기록 준비</span><span class="badge outcome" id="outcome">기록 로딩 중</span></div><div class="transport"><button id="play" class="button primary" disabled>한 묶음 공급</button><button id="reset" class="button quiet" aria-label="처음으로">↺</button><div class="timeline"><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="기록 시간"><div><span id="time">0:00.0</span><span id="duration">0:00.0</span></div></div><label class="speed-label"><span class="sr-only">재생 속도</span><select id="speed">${[0.5, 1, 2, 4].map((s) => `<option value="${s}" ${s === 1 ? "selected" : ""}>${s}×</option>`).join("")}</select></label></div><div class="viewer-foot"><span id="record-id">기록을 불러오는 중</span><span>A · 목표 수거 / B · 나머지 수거</span></div><div id="error" role="alert" hidden></div></section>
 <aside class="evidence-panel"><div class="panel-heading"><span class="eyebrow">EXPERIMENT NOTEBOOK</span><span class="tag">실측 기록</span></div><div id="selection"></div><div id="evidence" aria-live="polite"></div></aside></div>
 <section class="metrics-strip" id="metrics" aria-label="기억 데이터 구성"></section>
 <details class="results" id="results-panel"><summary><span>비교 실험 결과 <small>조건과 표본 수를 함께 확인하세요</small></span><span>＋</span></summary><div id="results"></div></details>
@@ -212,6 +212,7 @@ async function loadRollout(rid) {
   phaseProgress = 0;
   evidenceIndex = -1;
   $("#play").disabled = true;
+  syncTransport();
   $("#error").hidden = true;
   $("#scene-loading").hidden = false;
   onStatus("원본 기록 불러오는 중");
@@ -255,18 +256,21 @@ function syncTransport() {
     idle: "공급 대기",
     feeding: "공급 연출",
     working: "원본 기록 재생",
-    discharging: "배출 연출",
+    discharging: "B 배출 연출",
+    awaiting_discharge: "배출 대기",
     finished: "작업 종료",
   };
   $("#phase-label").textContent = words[phase];
   $("#play").textContent =
-    phase === "idle" || phase === "finished"
-      ? "한 묶음 공급"
-      : playing
-        ? "일시정지"
-        : phase === "working"
-          ? "기록 재생"
-          : "계속 진행";
+    phase === "awaiting_discharge"
+      ? "배출 확인"
+      : phase === "idle" || phase === "finished"
+        ? "한 묶음 공급"
+        : playing
+          ? "일시정지"
+          : phase === "working"
+            ? "기록 재생"
+            : "계속 진행";
   $("#time").textContent = stamp(time);
   $("#seek").value = String(time);
   $("#seek").disabled =
@@ -275,6 +279,18 @@ function syncTransport() {
 }
 function toggle() {
   if (!ready) return;
+  if (phase === "awaiting_discharge") {
+    const clearance = scene.prepareDischarge();
+    if (!clearance.clear) {
+      $("#record-id").textContent = `배출 대기 · ${clearance.reason}`;
+      return;
+    }
+    phase = "discharging";
+    phaseProgress = 0;
+    playing = true;
+    syncTransport();
+    return;
+  }
   if (phase === "idle" || phase === "finished") {
     phase = "feeding";
     phaseProgress = 0;
@@ -314,8 +330,13 @@ function animate(now) {
       renderEvidence();
       if (time >= duration()) {
         if (rollout.result?.success) {
-          phase = "discharging";
+          const clearance = scene.prepareDischarge();
+          phase = clearance.clear ? "discharging" : "awaiting_discharge";
           phaseProgress = 0;
+          if (!clearance.clear) {
+            playing = false;
+            $("#record-id").textContent = `배출 대기 · ${clearance.reason}`;
+          }
         } else {
           phase = "finished";
           playing = false;

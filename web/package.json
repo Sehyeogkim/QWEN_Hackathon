@@ -7,7 +7,8 @@
     "dev": "node tools/unpack-assets.mjs && vite --host 127.0.0.1 --port 5182 --strictPort",
     "build": "node tools/unpack-assets.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5183 --strictPort",
-    "check": "node --check src/main.js && node --check src/scene.js && node --check src/library.js"
+    "check": "node --check src/main.js && node --check src/scene.js && node --check src/library.js && node --check src/workcell.js && node --check src/placement.js",
+    "test": "node --test tools/placement.test.mjs"
   },
   "dependencies": {
     "@sparkjsdev/spark": "2.4.0",
