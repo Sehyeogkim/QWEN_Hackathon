@@ -1,0 +1,44 @@
+{
+  "comparison": [
+    {
+      "revision": 1,
+      "snapshot": "v01_7be2a27c5a0b",
+      "practice_success": 1,
+      "validation_success": 2,
+      "validation_n": 2,
+      "primitive_failures": 0,
+      "mean_steps": 192.5,
+      "full_environment_success": 0,
+      "integrity_verified": true,
+      "promoted": true,
+      "registry_status": "verified_on_pilot"
+    },
+    {
+      "revision": 2,
+      "snapshot": "v02_952616c01cbd",
+      "practice_success": 1,
+      "validation_success": 2,
+      "validation_n": 2,
+      "primitive_failures": 0,
+      "mean_steps": 164.0,
+      "full_environment_success": 0,
+      "integrity_verified": true,
+      "promoted": true,
+      "registry_status": "verified_on_pilot"
+    }
+  ],
+  "champion": {
+    "revision": 2,
+    "snapshot": "v02_952616c01cbd",
+    "practice_success": 1,
+    "validation_success": 2,
+    "validation_n": 2,
+    "primitive_failures": 0,
+    "mean_steps": 164.0,
+    "full_environment_success": 0,
+    "integrity_verified": true
+  },
+  "wall_s": 308.4182056658901,
+  "actual_sufficient_evolution": false,
+  "reason": "Small pilot; no untouched test; same selection-validation used to choose champion"
+}

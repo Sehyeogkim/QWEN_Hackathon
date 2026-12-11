@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+look_runs/
+demo_runs/
+skill_evolution/runs/
+skill_evolution/local_libero_config/
+.cache/
+*.mp4
+*.npz
+*.ply
+*.log

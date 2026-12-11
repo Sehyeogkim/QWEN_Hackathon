@@ -1,0 +1,212 @@
+{
+  "revision": 1,
+  "completed": 20,
+  "practice_success": 2,
+  "validation_success": 2,
+  "validation_n": 10,
+  "primitive_failures": 13,
+  "infrastructure_failures": 0,
+  "condition": "preliminary single-skill Object-10; old RPC freeze boundary incomplete; not final skill-only comparison",
+  "rows": [
+    {
+      "task_id": 0,
+      "object_name": "alphabet soup",
+      "host": "air",
+      "split": "practice",
+      "status": "executed",
+      "success": true,
+      "steps": 186,
+      "error_type": null
+    },
+    {
+      "task_id": 0,
+      "object_name": "alphabet soup",
+      "host": "air",
+      "split": "selection_validation",
+      "status": "executed",
+      "success": true,
+      "steps": 186,
+      "error_type": null
+    },
+    {
+      "task_id": 1,
+      "object_name": "cream cheese",
+      "host": "macmini",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 108,
+      "error_type": "AssertionError"
+    },
+    {
+      "task_id": 1,
+      "object_name": "cream cheese",
+      "host": "macmini",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 110,
+      "error_type": "AssertionError"
+    },
+    {
+      "task_id": 2,
+      "object_name": "salad dressing",
+      "host": "air",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 81,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 2,
+      "object_name": "salad dressing",
+      "host": "air",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 82,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 3,
+      "object_name": "bbq sauce",
+      "host": "macmini",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 77,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 3,
+      "object_name": "bbq sauce",
+      "host": "macmini",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 77,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 4,
+      "object_name": "ketchup",
+      "host": "air",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 100,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 4,
+      "object_name": "ketchup",
+      "host": "air",
+      "split": "selection_validation",
+      "status": "executed",
+      "success": false,
+      "steps": 190,
+      "error_type": null
+    },
+    {
+      "task_id": 5,
+      "object_name": "tomato sauce",
+      "host": "macmini",
+      "split": "practice",
+      "status": "executed",
+      "success": true,
+      "steps": 183,
+      "error_type": null
+    },
+    {
+      "task_id": 5,
+      "object_name": "tomato sauce",
+      "host": "macmini",
+      "split": "selection_validation",
+      "status": "executed",
+      "success": true,
+      "steps": 183,
+      "error_type": null
+    },
+    {
+      "task_id": 6,
+      "object_name": "butter",
+      "host": "air",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 10,
+      "error_type": "RuntimeError"
+    },
+    {
+      "task_id": 6,
+      "object_name": "butter",
+      "host": "air",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 80,
+      "error_type": "AssertionError"
+    },
+    {
+      "task_id": 7,
+      "object_name": "milk",
+      "host": "macmini",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 90,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 7,
+      "object_name": "milk",
+      "host": "macmini",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 78,
+      "error_type": "ControlFailure"
+    },
+    {
+      "task_id": 8,
+      "object_name": "chocolate pudding",
+      "host": "air",
+      "split": "practice",
+      "status": "failed",
+      "success": false,
+      "steps": 103,
+      "error_type": "AssertionError"
+    },
+    {
+      "task_id": 8,
+      "object_name": "chocolate pudding",
+      "host": "air",
+      "split": "selection_validation",
+      "status": "failed",
+      "success": false,
+      "steps": 103,
+      "error_type": "AssertionError"
+    },
+    {
+      "task_id": 9,
+      "object_name": "orange juice",
+      "host": "macmini",
+      "split": "practice",
+      "status": "executed",
+      "success": false,
+      "steps": 243,
+      "error_type": null
+    },
+    {
+      "task_id": 9,
+      "object_name": "orange juice",
+      "host": "macmini",
+      "split": "selection_validation",
+      "status": "executed",
+      "success": false,
+      "steps": 211,
+      "error_type": null
+    }
+  ]
+}
